@@ -1,0 +1,688 @@
+TY  - JOUR
+AU  - Alotaibi, F. M.
+AU  - Vassilakis, V. G.
+PY  - 2023
+TI  - Toward an SDN-based web application firewall: Defending against SQL injection attacks
+T2  - Future Internet
+VL  - 15
+IS  - 5
+SP  - 170
+DO  - 10.3390/fi15050170
+UR  - https://doi.org/10.3390/fi15050170
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Chindrus, C.
+AU  - Caruntu, C.-F.
+PY  - 2025
+TI  - Machine learning-based multilabel classification for web application firewalls: A comparative study
+T2  - Electronics
+VL  - 14
+IS  - 21
+SP  - 4172
+DO  - 10.3390/electronics14214172
+UR  - https://doi.org/10.3390/electronics14214172
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Coscia, A.
+AU  - Dentamaro, V.
+AU  - Galantucci, S.
+AU  - Maci, A.
+AU  - Pirlo, G.
+PY  - 2024
+TI  - PROGESI: A PROxy grammar to enhance web application firewall for SQL injection prevention
+T2  - IEEE Access
+VL  - 12
+SP  - 107689
+EP  - 107703
+DO  - 10.1109/ACCESS.2024.3438092
+UR  - https://doi.org/10.1109/ACCESS.2024.3438092
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Costa, J.
+AU  - Matos, R.
+AU  - Araujo, J.
+AU  - Li, J.
+AU  - Choi, E.
+AU  - Nguyen, T. A.
+AU  - Lee, J.-W.
+AU  - Min, D.
+PY  - 2023
+TI  - Software aging effects on Kubernetes in container orchestration systems for digital twin cloud infrastructures of urban air mobility
+T2  - Drones
+VL  - 7
+IS  - 1
+SP  - 35
+DO  - 10.3390/drones7010035
+UR  - https://doi.org/10.3390/drones7010035
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Curipallo Martínez, M.
+AU  - Guevara-Vega, A.
+AU  - Reyes Narváez, A.
+AU  - Raura, G.
+AU  - Barba Molina, H.
+PY  - 2025
+TI  - Web application protection optimization through Coraza WAF: Performance assessment against OWASP risks in reverse proxy configurations
+T2  - Engineering Proceedings
+VL  - 115
+IS  - 1
+SP  - 17
+DO  - 10.3390/engproc2025115017
+UR  - https://doi.org/10.3390/engproc2025115017
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Dawadi, B. R.
+AU  - Adhikari, B.
+AU  - Srivastava, D. K.
+PY  - 2023
+TI  - Deep learning technique-enabled web application firewall for the detection of web attacks
+T2  - Sensors
+VL  - 23
+IS  - 4
+SP  - 2073
+DO  - 10.3390/s23042073
+UR  - https://doi.org/10.3390/s23042073
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Demirel, D. Y.
+AU  - Sandikkaya, M. T.
+PY  - 2023
+TI  - Web based anomaly detection using zero-shot learning with CNN
+T2  - IEEE Access
+VL  - 11
+SP  - 91511
+EP  - 91525
+DO  - 10.1109/ACCESS.2023.3303845
+UR  - https://doi.org/10.1109/ACCESS.2023.3303845
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - de Oliveira, L. T.
+AU  - Vendramin, A. C. B. K.
+AU  - de Santi, J.
+AU  - Pigatto, D. F.
+PY  - 2025
+TI  - Analysis of computational resource consumption of an intrusion detection system based on containerized network functions virtualization
+T2  - Journal of Internet Services and Applications
+VL  - 16
+IS  - 1
+SP  - 683
+EP  - 695
+DO  - 10.5753/jisa.2025.6112
+UR  - https://doi.org/10.5753/jisa.2025.6112
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Deshpande, K. V.
+AU  - Singh, J.
+PY  - 2024
+TI  - Weighted transformer neural network for web attack detection using request URL
+T2  - Multimedia Tools and Applications
+VL  - 83
+IS  - 15
+SP  - 43983
+EP  - 44007
+DO  - 10.1007/s11042-023-17356-9
+UR  - https://doi.org/10.1007/s11042-023-17356-9
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Díaz-Verdejo, J.
+AU  - Muñoz-Calle, J.
+AU  - Estepa Alonso, A.
+AU  - Estepa Alonso, R.
+AU  - Madinabeitia, G.
+PY  - 2022
+TI  - On the detection capabilities of signature-based intrusion detection systems in the context of web attacks
+T2  - Applied Sciences
+VL  - 12
+IS  - 2
+SP  - 852
+DO  - 10.3390/app12020852
+UR  - https://doi.org/10.3390/app12020852
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Durmuşkaya, M. E.
+AU  - Bayraklı, S.
+PY  - 2025
+TI  - Web application firewall based on machine learning models
+T2  - PeerJ Computer Science
+VL  - 11
+SP  - e2975
+DO  - 10.7717/peerj-cs.2975
+UR  - https://doi.org/10.7717/peerj-cs.2975
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Floris, G.
+AU  - Scano, C.
+AU  - Montaruli, B.
+AU  - Demetrio, L.
+AU  - Valenza, A.
+AU  - Compagna, L.
+AU  - Ariu, D.
+AU  - Piras, L.
+AU  - Balzarotti, D.
+AU  - Biggio, B.
+PY  - 2025
+TI  - ModSec-AdvLearn: Countering adversarial SQL injections with robust machine learning
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 20
+SP  - 6693
+EP  - 6705
+DO  - 10.1109/TIFS.2025.3583234
+UR  - https://doi.org/10.1109/TIFS.2025.3583234
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Fujii, S.
+AU  - Kakei, S.
+AU  - Hirotomo, M.
+AU  - Takita, M.
+AU  - Shiraishi, Y.
+AU  - Mohri, M.
+AU  - Kuzuno, H.
+AU  - Morii, M.
+PY  - 2025
+TI  - A+Block: Web security add-on service by just pointing to your website URL
+T2  - IEICE Transactions on Information and Systems
+VL  - E108.D
+IS  - 8
+SP  - 933
+EP  - 946
+DO  - 10.1587/transinf.2024DAK0002
+UR  - https://doi.org/10.1587/transinf.2024DAK0002
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Godinho, A.
+AU  - Rosado, J.
+AU  - Sá, F.
+AU  - Caldeira, F.
+AU  - Cardoso, F.
+PY  - 2023
+TI  - Torrent poisoning protection with a reverse proxy server
+T2  - Electronics
+VL  - 12
+IS  - 1
+SP  - 165
+DO  - 10.3390/electronics12010165
+UR  - https://doi.org/10.3390/electronics12010165
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Guan, Y.
+AU  - He, J.
+AU  - Li, T.
+AU  - Zhao, H.
+AU  - Ma, B.
+PY  - 2023
+TI  - SSQLi: A black-box adversarial attack method for SQL injection based on reinforcement learning
+T2  - Future Internet
+VL  - 15
+IS  - 4
+SP  - 133
+DO  - 10.3390/fi15040133
+UR  - https://doi.org/10.3390/fi15040133
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Han, J.
+AU  - Ye, Y.
+PY  - 2023
+TI  - Research on the application of load balancing in educational administration system
+T2  - Journal of Information Processing Systems
+VL  - 19
+IS  - 5
+SP  - 702
+EP  - 712
+DO  - 10.3745/JIPS.04.0289
+UR  - https://doi.org/10.3745/JIPS.04.0289
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Hemmati, M.
+AU  - Hadavi, M. A.
+PY  - 2022
+TI  - Bypassing web application firewalls using deep reinforcement learning
+T2  - ISeCure
+VL  - 14
+IS  - 2
+SP  - 131
+EP  - 145
+DO  - 10.22042/isecure.2022.323140.744
+UR  - https://doi.org/10.22042/isecure.2022.323140.744
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Huang, Q.-X.
+AU  - Chiu, M.-Y.
+AU  - Chen, Y.-F.
+AU  - Sun, H.-M.
+PY  - 2022
+TI  - Attacking websites: Detecting and preventing HTTP request smuggling attacks
+T2  - Security and Communication Networks
+VL  - 2022
+SP  - 3121177
+DO  - 10.1155/2022/3121177
+UR  - https://doi.org/10.1155/2022/3121177
+LA  - en
+ER  - 
+
+TY  - RPRT
+AU  - International Organization for Standardization e International Electrotechnical Commission
+PY  - 2022
+TI  - Information security, cybersecurity and privacy protection—Guidance on managing information security risks
+UR  - https://www.iso.org/standard/80585.html
+LA  - en
+ER  - 
+
+TY  - COMP
+AU  - Keepalived
+PY  - 2022
+TI  - Keepalived
+ET  - 2.2.7
+UR  - https://www.keepalived.org/download/
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Lakhno, V.
+AU  - Blozva, A.
+AU  - Kasatkin, D.
+AU  - Chubaievskyi, V.
+AU  - Shestak, Y.
+AU  - Tyshchenko, D.
+AU  - Brzhanov, R.
+PY  - 2022
+TI  - Experimental studies of the features of using WAF to protect internal services in the zero trust structure
+T2  - Journal of Theoretical and Applied Information Technology
+VL  - 100
+IS  - 3
+SP  - 705
+EP  - 721
+UR  - https://www.jatit.org/volumes/Vol100No3/11Vol100No3.pdf
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Lu, P.
+AU  - Zhong, X.
+AU  - Xu, W.
+AU  - Wang, Y.
+PY  - 2026
+TI  - A multi-source feedback-driven framework for generating WAF test cases
+T2  - Future Internet
+VL  - 18
+IS  - 3
+SP  - 167
+DO  - 10.3390/fi18030167
+UR  - https://doi.org/10.3390/fi18030167
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Lucz, G.
+AU  - Forstner, B.
+PY  - 2025
+TI  - A thirty-day dataset of malicious HTTP requests blocked by OWASP ModSecurity on a production web server
+T2  - Data
+VL  - 10
+IS  - 11
+SP  - 186
+DO  - 10.3390/data10110186
+UR  - https://doi.org/10.3390/data10110186
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Ma, C.
+AU  - Chi, Y.
+PY  - 2022
+TI  - Evaluation test and improvement of load balancing algorithms of Nginx
+T2  - IEEE Access
+VL  - 10
+SP  - 14311
+EP  - 14324
+DO  - 10.1109/ACCESS.2022.3146422
+UR  - https://doi.org/10.1109/ACCESS.2022.3146422
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Mauricio, L.
+AU  - Rubinstein, M.
+PY  - 2023
+TI  - A network function virtualization architecture for automatic and efficient detection and mitigation against web application malware
+T2  - Journal of Internet Services and Applications
+VL  - 14
+IS  - 1
+SP  - 10
+EP  - 20
+DO  - 10.5753/jisa.2023.2847
+UR  - https://doi.org/10.5753/jisa.2023.2847
+LA  - en
+ER  - 
+
+TY  - RPRT
+AU  - National Institute of Standards and Technology
+PY  - 2024
+TI  - The NIST Cybersecurity Framework (CSF) 2.0
+DO  - 10.6028/NIST.CSWP.29
+UR  - https://doi.org/10.6028/NIST.CSWP.29
+LA  - en
+ER  - 
+
+TY  - RPRT
+AU  - Nelson, A.
+AU  - Rekhi, S.
+AU  - Souppaya, M.
+AU  - Scarfone, K.
+PY  - 2025
+TI  - Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile
+DO  - 10.6028/NIST.SP.800-61r3
+UR  - https://doi.org/10.6028/NIST.SP.800-61r3
+LA  - en
+ER  - 
+
+TY  - ELEC
+AU  - NGINX
+TI  - Nginx download
+UR  - https://nginx.org/en/download.html
+LA  - en
+ER  - 
+
+TY  - ELEC
+AU  - Oracle
+TI  - Change log for Oracle VirtualBox 7.2
+UR  - https://docs.oracle.com/en/virtualization/virtualbox/7.2/relnotes/ChangeLog.html
+LA  - en
+ER  - 
+
+TY  - ELEC
+AU  - OWASP CRS Project
+TI  - CRS documentation
+UR  - https://coreruleset.org/docs/index.print
+LA  - en
+ER  - 
+
+TY  - COMP
+AU  - OWASP CRS Project
+PY  - 2022
+TI  - OWASP Core Rule Set
+ET  - 3.3.4
+PB  - GitHub
+UR  - https://github.com/coreruleset/coreruleset/releases/tag/v3.3.4
+LA  - en
+ER  - 
+
+TY  - COMP
+AU  - OWASP ModSecurity Project
+PY  - 2022
+TI  - ModSecurity-nginx
+ET  - 1.0.3
+PB  - GitHub
+UR  - https://github.com/owasp-modsecurity/ModSecurity-nginx/releases/tag/v1.0.3
+LA  - en
+ER  - 
+
+TY  - COMP
+AU  - OWASP ModSecurity Project
+PY  - 2023
+TI  - ModSecurity
+ET  - 3.0.9
+PB  - GitHub
+UR  - https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v3.0.9
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Qu, Z.
+AU  - Ling, X.
+AU  - Wang, T.
+AU  - Chen, X.
+AU  - Ji, S.
+AU  - Wu, C.
+PY  - 2024
+TI  - AdvSQLi: Generating adversarial SQL injections against real-world WAF-as-a-service
+T2  - IEEE Transactions on Information Forensics and Security
+VL  - 19
+SP  - 2623
+EP  - 2638
+DO  - 10.1109/TIFS.2024.3350911
+UR  - https://doi.org/10.1109/TIFS.2024.3350911
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Reyes Narváez, A.
+AU  - Curipallo Martínez, M.
+AU  - Barba Molina, H.
+PY  - 2026
+TI  - AutoEx: A log-driven framework for automated exception rule generation in OWASP CRS-based web application firewalls
+T2  - Electronics
+VL  - 15
+IS  - 9
+SP  - 1877
+DO  - 10.3390/electronics15091877
+UR  - https://doi.org/10.3390/electronics15091877
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Reyes Narváez, A.
+AU  - Curipallo Martínez, M.
+AU  - Reyes Narváez, E.
+AU  - Lara, F.
+AU  - Reyes Narváez, E. P.
+AU  - Barba Molina, H.
+PY  - 2025
+TI  - Evaluation framework for false positives in open-source WAFs based on OWASP CRS paranoia levels: A systematic approach for comparative measurement
+T2  - Engineering Proceedings
+VL  - 115
+IS  - 1
+SP  - 1
+DO  - 10.3390/engproc2025115001
+UR  - https://doi.org/10.3390/engproc2025115001
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Rus, A.-C.
+AU  - El-Hajj, M.
+AU  - Sarmah, D. K.
+PY  - 2024
+TI  - NAISS: A reverse proxy approach to mitigate MageCart’s e-skimmers in e-commerce
+T2  - Computers & Security
+VL  - 140
+SP  - 103797
+DO  - 10.1016/j.cose.2024.103797
+UR  - https://doi.org/10.1016/j.cose.2024.103797
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Sepczuk, M.
+AU  - Sosnowski, K.
+PY  - 2026
+TI  - Using the reinforcement learning agent to test the correctness of rule configuration in web application firewalls
+T2  - IEEE Access
+VL  - 14
+SP  - 2134
+EP  - 2151
+DO  - 10.1109/ACCESS.2025.3650335
+UR  - https://doi.org/10.1109/ACCESS.2025.3650335
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Shaheed, A.
+AU  - Kurdy, M. H. D. B.
+PY  - 2022
+TI  - Web application firewall using machine learning and features engineering
+T2  - Security and Communication Networks
+VL  - 2022
+SP  - 5280158
+DO  - 10.1155/2022/5280158
+UR  - https://doi.org/10.1155/2022/5280158
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Shahid, W. B.
+AU  - Aslam, B.
+AU  - Abbas, H.
+AU  - Khalid, S. B.
+AU  - Afzal, H.
+PY  - 2022
+TI  - An enhanced deep learning based framework for web attacks detection, mitigation and attacker profiling
+T2  - Journal of Network and Computer Applications
+VL  - 198
+SP  - 103270
+DO  - 10.1016/j.jnca.2021.103270
+UR  - https://doi.org/10.1016/j.jnca.2021.103270
+LA  - en
+ER  - 
+
+TY  - DATA
+AU  - Spangler, I.
+PY  - 2019
+TI  - CSIC 2010 web application attacks
+PB  - Kaggle
+UR  - https://www.kaggle.com/datasets/ispangler/csic-2010-web-application-attacks
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Tadhani, J. R.
+AU  - Vekariya, V.
+AU  - Sorathiya, V.
+AU  - Alshathri, S.
+AU  - El-Shafai, W.
+PY  - 2024
+TI  - Securing web applications against XSS and SQLi attacks using a novel deep learning approach
+T2  - Scientific Reports
+VL  - 14
+IS  - 1
+SP  - 1803
+DO  - 10.1038/s41598-023-48845-4
+UR  - https://doi.org/10.1038/s41598-023-48845-4
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Taqi, A. K.
+AU  - Hassan, H. J.
+AU  - Abdulsaheb, G. M.
+PY  - 2026
+TI  - Risk-calibrated mitigation of XSS and SQL injection in JSON API traffic using deep learning and class-specific thresholds
+T2  - International Journal of Safety and Security Engineering
+VL  - 16
+IS  - 8
+SP  - 1803
+EP  - 1814
+DO  - 10.18280/ijsse.160811
+UR  - https://doi.org/10.18280/ijsse.160811
+LA  - en
+ER  - 
+
+TY  - RPRT
+AU  - Temoshok, D.
+AU  - Fenton, J.
+AU  - Choong, Y.-Y.
+AU  - Lefkovitz, N.
+AU  - Regenscheid, A.
+AU  - Galluzzo, R.
+AU  - Richer, J.
+PY  - 2025
+TI  - Digital identity guidelines: Authentication and authenticator management
+DO  - 10.6028/NIST.SP.800-63b-4
+UR  - https://doi.org/10.6028/NIST.SP.800-63b-4
+LA  - en
+ER  - 
+
+TY  - DATA
+AU  - Torrano-Giménez, C.
+AU  - Pérez-Villegas, A.
+AU  - Álvarez Marañón, G.
+PY  - 2010
+TI  - HTTP dataset CSIC 2010
+PB  - Information Security Institute of CSIC (Spanish National Research Council)
+UR  - https://www.tic.itefi.csic.es/dataset/
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Tuyishime, E.
+AU  - Balan, T. C.
+AU  - Cotfas, P. A.
+AU  - Cotfas, D. T.
+AU  - Rekeraho, A.
+PY  - 2023
+TI  - Enhancing cloud security—Proactive threat monitoring and detection using a SIEM-based approach
+T2  - Applied Sciences
+VL  - 13
+IS  - 22
+SP  - 12359
+DO  - 10.3390/app132212359
+UR  - https://doi.org/10.3390/app132212359
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Wu, C.
+AU  - Chen, J.
+AU  - Zhu, S.
+AU  - Feng, W.
+AU  - He, K.
+AU  - Du, R.
+AU  - Xiang, Y.
+PY  - 2025
+TI  - WAFBooster: Automatic boosting of WAF security against mutated malicious payloads
+T2  - IEEE Transactions on Dependable and Secure Computing
+VL  - 22
+IS  - 2
+SP  - 1118
+EP  - 1131
+DO  - 10.1109/TDSC.2024.3429271
+UR  - https://doi.org/10.1109/TDSC.2024.3429271
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Zhou, H.
+AU  - Yong, C. H.
+PY  - 2024
+TI  - Implement HPA for Nginx service using custom metrics under Kubernetes framework
+T2  - IEEE Access
+VL  - 12
+SP  - 189722
+EP  - 189734
+DO  - 10.1109/ACCESS.2024.3509876
+UR  - https://doi.org/10.1109/ACCESS.2024.3509876
+LA  - en
+ER  - 

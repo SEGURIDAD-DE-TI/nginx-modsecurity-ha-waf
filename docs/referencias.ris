@@ -1,4 +1,64 @@
 TY  - JOUR
+AU  - Abdou Vadhil, F.
+AU  - Lemine Salihi, M.
+AU  - Farouk Nanne, M.
+PY  - 2024
+TI  - Machine learning-based intrusion detection system for detecting web attacks
+T2  - IAES International Journal of Artificial Intelligence (IJ-AI)
+VL  - 13
+IS  - 1
+SP  - 711
+EP  - 721
+DO  - 10.11591/ijai.v13.i1.pp711-721
+UR  - https://doi.org/10.11591/ijai.v13.i1.pp711-721
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Abdulghaffar, K.
+AU  - Elmrabit, N.
+AU  - Yousefi, M.
+PY  - 2023
+TI  - Enhancing web application security through automated penetration testing with multiple vulnerability scanners
+T2  - Computers
+VL  - 12
+IS  - 11
+SP  - 235
+DO  - 10.3390/computers12110235
+UR  - https://doi.org/10.3390/computers12110235
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Alghawazi, M.
+AU  - Alghazzawi, D.
+AU  - Alarifi, S.
+PY  - 2023
+TI  - Deep learning architecture for detecting SQL injection attacks based on RNN autoencoder model
+T2  - Mathematics
+VL  - 11
+IS  - 15
+SP  - 3286
+DO  - 10.3390/math11153286
+UR  - https://doi.org/10.3390/math11153286
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Alhamyani, R.
+AU  - Alshammari, M.
+PY  - 2024
+TI  - Machine learning-driven detection of cross-site scripting attacks
+T2  - Information
+VL  - 15
+IS  - 7
+SP  - 420
+DO  - 10.3390/info15070420
+UR  - https://doi.org/10.3390/info15070420
+LA  - en
+ER  - 
+
+TY  - JOUR
 AU  - Alotaibi, F. M.
 AU  - Vassilakis, V. G.
 PY  - 2023
@@ -9,6 +69,85 @@ IS  - 5
 SP  - 170
 DO  - 10.3390/fi15050170
 UR  - https://doi.org/10.3390/fi15050170
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Alsaedi, M.
+AU  - Ghaleb, F.
+AU  - Saeed, F.
+AU  - Ahmad, J.
+AU  - Alasli, M.
+PY  - 2022
+TI  - Cyber threat intelligence-based malicious URL detection model using ensemble learning
+T2  - Sensors
+VL  - 22
+IS  - 9
+SP  - 3373
+DO  - 10.3390/s22093373
+UR  - https://doi.org/10.3390/s22093373
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Alsaffar, M.
+AU  - Aljaloud, S.
+AU  - Mohammed, B. A.
+AU  - Al-Mekhlafi, Z. G.
+AU  - Almurayziq, T. S.
+AU  - Alshammari, G.
+AU  - Alshammari, A.
+PY  - 2022
+TI  - Detection of web cross-site scripting (XSS) attacks
+T2  - Electronics
+VL  - 11
+IS  - 14
+SP  - 2212
+DO  - 10.3390/electronics11142212
+UR  - https://doi.org/10.3390/electronics11142212
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Benova, L.
+AU  - Hudec, L.
+PY  - 2023
+TI  - Web server load prediction and anomaly detection from hypertext transfer protocol logs
+T2  - International Journal of Electrical and Computer Engineering (IJECE)
+VL  - 13
+IS  - 5
+SP  - 5165
+EP  - 5178
+DO  - 10.11591/ijece.v13i5.pp5165-5178
+UR  - https://doi.org/10.11591/ijece.v13i5.pp5165-5178
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Benova, L.
+AU  - Hudec, L.
+PY  - 2024
+TI  - Comprehensive analysis and evaluation of anomalous user activity in web server logs
+T2  - Sensors
+VL  - 24
+IS  - 3
+SP  - 746
+DO  - 10.3390/s24030746
+UR  - https://doi.org/10.3390/s24030746
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Cárdenas Rosero, G. E.
+AU  - Guevara Vega, C. P.
+AU  - Landeta-López, P.
+PY  - 2025
+TI  - Website protection: An evaluation of the web application firewall
+T2  - Data and Metadata
+VL  - 4
+SP  - 190
+DO  - 10.56294/dm2025190
+UR  - https://doi.org/10.56294/dm2025190
 LA  - en
 ER  - 
 
@@ -142,6 +281,21 @@ LA  - en
 ER  - 
 
 TY  - JOUR
+AU  - Dharmaadi, I. P. A.
+AU  - Athanasopoulos, E.
+AU  - Turkmen, F.
+PY  - 2025
+TI  - Fuzzing frameworks for server-side web applications: A survey
+T2  - International Journal of Information Security
+VL  - 24
+IS  - 2
+SP  - 73
+DO  - 10.1007/s10207-024-00979-w
+UR  - https://doi.org/10.1007/s10207-024-00979-w
+LA  - en
+ER  - 
+
+TY  - JOUR
 AU  - Díaz-Verdejo, J.
 AU  - Muñoz-Calle, J.
 AU  - Estepa Alonso, A.
@@ -211,6 +365,23 @@ SP  - 933
 EP  - 946
 DO  - 10.1587/transinf.2024DAK0002
 UR  - https://doi.org/10.1587/transinf.2024DAK0002
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Gardner, K.
+AU  - Abdul Jaleel, J.
+AU  - Wickeham, A.
+AU  - Doroudi, S.
+PY  - 2021
+TI  - Scalable load balancing in the presence of heterogeneous servers
+T2  - ACM SIGMETRICS Performance Evaluation Review
+VL  - 48
+IS  - 3
+SP  - 37
+EP  - 38
+DO  - 10.1145/3453953.3453961
+UR  - https://doi.org/10.1145/3453953.3453961
 LA  - en
 ER  - 
 
@@ -301,12 +472,85 @@ UR  - https://www.iso.org/standard/80585.html
 LA  - en
 ER  - 
 
+TY  - JOUR
+AU  - Kakisim, A. G.
+PY  - 2024
+TI  - A deep learning approach based on multi-view consensus for SQL injection detection
+T2  - International Journal of Information Security
+VL  - 23
+IS  - 2
+SP  - 1541
+EP  - 1556
+DO  - 10.1007/s10207-023-00791-y
+UR  - https://doi.org/10.1007/s10207-023-00791-y
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Kara, M.
+PY  - 2026
+TI  - Log analysis and evaluation of DoS attacks in ModSecurity-based web application firewalls
+T2  - Applied Sciences
+VL  - 16
+IS  - 13
+SP  - 6460
+DO  - 10.3390/app16136460
+UR  - https://doi.org/10.3390/app16136460
+LA  - en
+ER  - 
+
 TY  - COMP
 AU  - Keepalived
 PY  - 2022
 TI  - Keepalived
 ET  - 2.2.7
 UR  - https://www.keepalived.org/download/
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Komadina, A.
+AU  - Kovačević, I.
+AU  - Štengl, B.
+AU  - Groš, S.
+PY  - 2024
+TI  - Comparative analysis of anomaly detection approaches in firewall logs: Integrating light-weight synthesis of security logs and artificially generated attack detection
+T2  - Sensors
+VL  - 24
+IS  - 8
+SP  - 2636
+DO  - 10.3390/s24082636
+UR  - https://doi.org/10.3390/s24082636
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Kumi, S.
+AU  - Lim, C.
+AU  - Lee, S.-G.
+PY  - 2021
+TI  - Malicious URL detection based on associative classification
+T2  - Entropy
+VL  - 23
+IS  - 2
+SP  - 182
+DO  - 10.3390/e23020182
+UR  - https://doi.org/10.3390/e23020182
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Kwon, H.-Y.
+AU  - Kim, T.
+AU  - Lee, M.-K.
+PY  - 2022
+TI  - Advanced intrusion detection combining signature-based and behavior-based detection methods
+T2  - Electronics
+VL  - 11
+IS  - 6
+SP  - 867
+DO  - 10.3390/electronics11060867
+UR  - https://doi.org/10.3390/electronics11060867
 LA  - en
 ER  - 
 
@@ -326,6 +570,52 @@ IS  - 3
 SP  - 705
 EP  - 721
 UR  - https://www.jatit.org/volumes/Vol100No3/11Vol100No3.pdf
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Liu, Y.
+AU  - Dai, Y.
+PY  - 2024
+TI  - Deep learning in cybersecurity: A hybrid BERT–LSTM network for SQL injection attack detection
+T2  - IET Information Security
+VL  - 2024
+IS  - 1
+SP  - 5565950
+DO  - 10.1049/2024/5565950
+UR  - https://doi.org/10.1049/2024/5565950
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Lu, D.
+AU  - Fei, J.
+AU  - Liu, L.
+PY  - 2023
+TI  - A semantic learning-based SQL injection attack detection technology
+T2  - Electronics
+VL  - 12
+IS  - 6
+SP  - 1344
+DO  - 10.3390/electronics12061344
+UR  - https://doi.org/10.3390/electronics12061344
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Lu, J.
+AU  - Wei, Z.
+AU  - Qin, Z.
+AU  - Chang, Y.
+AU  - Zhang, S.
+PY  - 2022
+TI  - Resolving cross-site scripting attacks through fusion verification and machine learning
+T2  - Mathematics
+VL  - 10
+IS  - 20
+SP  - 3787
+DO  - 10.3390/math10203787
+UR  - https://doi.org/10.3390/math10203787
 LA  - en
 ER  - 
 
@@ -388,6 +678,22 @@ UR  - https://doi.org/10.5753/jisa.2023.2847
 LA  - en
 ER  - 
 
+TY  - JOUR
+AU  - Mudhoep, D. I.
+AU  - Linawati
+AU  - Oka Saputra
+PY  - 2021
+TI  - Kombinasi protokol routing OSPF dan BGP dengan VRRP, HSRP, dan GLBP
+T2  - Jurnal Nasional Teknik Elektro dan Teknologi Informasi
+VL  - 10
+IS  - 1
+SP  - 1
+EP  - 10
+DO  - 10.22146/jnteti.v10i1.942
+UR  - https://doi.org/10.22146/jnteti.v10i1.942
+LA  - en
+ER  - 
+
 TY  - RPRT
 AU  - National Institute of Standards and Technology
 PY  - 2024
@@ -416,17 +722,25 @@ UR  - https://nginx.org/en/download.html
 LA  - en
 ER  - 
 
-TY  - ELEC
-AU  - Oracle
-TI  - Change log for Oracle VirtualBox 7.2
-UR  - https://docs.oracle.com/en/virtualization/virtualbox/7.2/relnotes/ChangeLog.html
+TY  - JOUR
+AU  - Odeh, A.
+AU  - Abu Taleb, A.
+PY  - 2024
+TI  - XSSer: Hybrid deep learning for enhanced cross-site scripting detection
+T2  - Bulletin of Electrical Engineering and Informatics
+VL  - 13
+IS  - 5
+SP  - 3317
+EP  - 3325
+DO  - 10.11591/eei.v13i5.7905
+UR  - https://doi.org/10.11591/eei.v13i5.7905
 LA  - en
 ER  - 
 
 TY  - ELEC
-AU  - OWASP CRS Project
-TI  - CRS documentation
-UR  - https://coreruleset.org/docs/index.print
+AU  - Oracle
+TI  - Change log for Oracle VirtualBox 7.2
+UR  - https://docs.oracle.com/en/virtualization/virtualbox/7.2/relnotes/ChangeLog.html
 LA  - en
 ER  - 
 
@@ -437,6 +751,13 @@ TI  - OWASP Core Rule Set
 ET  - 3.3.4
 PB  - GitHub
 UR  - https://github.com/coreruleset/coreruleset/releases/tag/v3.3.4
+LA  - en
+ER  - 
+
+TY  - ELEC
+AU  - OWASP CRS Project
+TI  - CRS documentation
+UR  - https://coreruleset.org/docs/index.print
 LA  - en
 ER  - 
 
@@ -461,6 +782,51 @@ LA  - en
 ER  - 
 
 TY  - JOUR
+AU  - Parmaksız, H.
+PY  - 2026
+TI  - An empirical infrastructure-level assessment of web application firewall deployments across university web domains in Türkiye
+T2  - Mühendislik Bilimleri ve Araştırmaları Dergisi
+VL  - 8
+IS  - 1
+SP  - 44
+EP  - 55
+DO  - 10.46387/bjesr.1844312
+UR  - https://doi.org/10.46387/bjesr.1844312
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Prinafsika
+AU  - Junaidi, A.
+AU  - Muharrom Al Haromainy, M.
+PY  - 2025
+TI  - Cloud-based high availability architecture using least connection load balancer and integrated alert system
+T2  - bit-Tech
+VL  - 8
+IS  - 1
+SP  - 263
+EP  - 274
+DO  - 10.32877/bt.v8i1.2520
+UR  - https://doi.org/10.32877/bt.v8i1.2520
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Protić, D.
+AU  - Stanković, M.
+PY  - 2023
+TI  - Cybersecurity attacks: Which dataset should be used to evaluate an intrusion detection system?
+T2  - Vojnotehnicki glasnik
+VL  - 71
+IS  - 4
+SP  - 970
+EP  - 995
+DO  - 10.5937/vojtehg71-46524
+UR  - https://doi.org/10.5937/vojtehg71-46524
+LA  - en
+ER  - 
+
+TY  - JOUR
 AU  - Qu, Z.
 AU  - Ling, X.
 AU  - Wang, T.
@@ -475,21 +841,6 @@ SP  - 2623
 EP  - 2638
 DO  - 10.1109/TIFS.2024.3350911
 UR  - https://doi.org/10.1109/TIFS.2024.3350911
-LA  - en
-ER  - 
-
-TY  - JOUR
-AU  - Reyes Narváez, A.
-AU  - Curipallo Martínez, M.
-AU  - Barba Molina, H.
-PY  - 2026
-TI  - AutoEx: A log-driven framework for automated exception rule generation in OWASP CRS-based web application firewalls
-T2  - Electronics
-VL  - 15
-IS  - 9
-SP  - 1877
-DO  - 10.3390/electronics15091877
-UR  - https://doi.org/10.3390/electronics15091877
 LA  - en
 ER  - 
 
@@ -512,6 +863,52 @@ LA  - en
 ER  - 
 
 TY  - JOUR
+AU  - Reyes Narváez, A.
+AU  - Curipallo Martínez, M.
+AU  - Barba Molina, H.
+PY  - 2026
+TI  - AutoEx: A log-driven framework for automated exception rule generation in OWASP CRS-based web application firewalls
+T2  - Electronics
+VL  - 15
+IS  - 9
+SP  - 1877
+DO  - 10.3390/electronics15091877
+UR  - https://doi.org/10.3390/electronics15091877
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Román-Gallego, J.-Á.
+AU  - Pérez-Delgado, M.-L.
+AU  - Viñuela, M. L.
+AU  - Vega-Hernández, M.-C.
+PY  - 2023
+TI  - Artificial intelligence web application firewall for advanced detection of web injection attacks
+T2  - Expert Systems
+VL  - 42
+IS  - 1
+SP  - e13505
+DO  - 10.1111/exsy.13505
+UR  - https://doi.org/10.1111/exsy.13505
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Rosca, C.-M.
+AU  - Stancu, A.
+AU  - Popescu, C.
+PY  - 2025
+TI  - Machine learning models for SQL injection detection
+T2  - Electronics
+VL  - 14
+IS  - 17
+SP  - 3420
+DO  - 10.3390/electronics14173420
+UR  - https://doi.org/10.3390/electronics14173420
+LA  - en
+ER  - 
+
+TY  - JOUR
 AU  - Rus, A.-C.
 AU  - El-Hajj, M.
 AU  - Sarmah, D. K.
@@ -522,6 +919,21 @@ VL  - 140
 SP  - 103797
 DO  - 10.1016/j.cose.2024.103797
 UR  - https://doi.org/10.1016/j.cose.2024.103797
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Schrötter, M.
+AU  - Niemann, A.
+AU  - Schnor, B.
+PY  - 2024
+TI  - A comparison of neural-network-based intrusion detection against signature-based detection in IoT networks
+T2  - Information
+VL  - 15
+IS  - 3
+SP  - 164
+DO  - 10.3390/info15030164
+UR  - https://doi.org/10.3390/info15030164
 LA  - en
 ER  - 
 
@@ -568,12 +980,57 @@ UR  - https://doi.org/10.1016/j.jnca.2021.103270
 LA  - en
 ER  - 
 
+TY  - JOUR
+AU  - Sharma, S.
+AU  - Chen, Z.
+PY  - 2024
+TI  - A systematic study of adversarial attacks against network intrusion detection systems
+T2  - Electronics
+VL  - 13
+IS  - 24
+SP  - 5030
+DO  - 10.3390/electronics13245030
+UR  - https://doi.org/10.3390/electronics13245030
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Sime, R.
+AU  - Sezgin, N.
+AU  - Ağgün, F.
+PY  - 2025
+TI  - An integrated web security application: Integration of Nginx reverse proxy, Fail2ban, WAF, PostgreSQL and Laravel
+T2  - Balkan Journal of Electrical and Computer Engineering
+VL  - 13
+IS  - 1
+SP  - 106
+EP  - 111
+DO  - 10.17694/bajece.1547456
+UR  - https://doi.org/10.17694/bajece.1547456
+LA  - en
+ER  - 
+
 TY  - DATA
 AU  - Spangler, I.
 PY  - 2019
 TI  - CSIC 2010 web application attacks
 PB  - Kaggle
 UR  - https://www.kaggle.com/datasets/ispangler/csic-2010-web-application-attacks
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Sun, H.
+AU  - Du, Y.
+AU  - Li, Q.
+PY  - 2023
+TI  - Deep learning-based detection technology for SQL injection research and implementation
+T2  - Applied Sciences
+VL  - 13
+IS  - 16
+SP  - 9466
+DO  - 10.3390/app13169466
+UR  - https://doi.org/10.3390/app13169466
 LA  - en
 ER  - 
 
@@ -625,6 +1082,21 @@ UR  - https://doi.org/10.6028/NIST.SP.800-63b-4
 LA  - en
 ER  - 
 
+TY  - JOUR
+AU  - Toprak, S.
+AU  - Yavuz, A. G.
+PY  - 2022
+TI  - Web application firewall based on anomaly detection using deep learning
+T2  - Acta Infologica
+VL  - 6
+IS  - 2
+SP  - 219
+EP  - 244
+DO  - 10.26650/acin.1039042
+UR  - https://doi.org/10.26650/acin.1039042
+LA  - en
+ER  - 
+
 TY  - DATA
 AU  - Torrano-Giménez, C.
 AU  - Pérez-Villegas, A.
@@ -654,6 +1126,36 @@ LA  - en
 ER  - 
 
 TY  - JOUR
+AU  - Wang, J.
+AU  - Kai, Z.
+PY  - 2021
+TI  - Performance analysis and optimization of Nginx-based web server
+T2  - Journal of Physics: Conference Series
+VL  - 1955
+IS  - 1
+SP  - 012033
+DO  - 10.1088/1742-6596/1955/1/012033
+UR  - https://doi.org/10.1088/1742-6596/1955/1/012033
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Wang, T.
+AU  - Xu, Y.
+AU  - Tang, Z.
+PY  - 2024
+TI  - Toward fast network intrusion detection for web services: Partial-flow feature extraction and dataset construction
+T2  - International Journal of Web Information Systems
+VL  - 21
+IS  - 1
+SP  - 77
+EP  - 95
+DO  - 10.1108/ijwis-09-2024-0261
+UR  - https://doi.org/10.1108/ijwis-09-2024-0261
+LA  - en
+ER  - 
+
+TY  - JOUR
 AU  - Wu, C.
 AU  - Chen, J.
 AU  - Zhu, S.
@@ -670,6 +1172,56 @@ SP  - 1118
 EP  - 1131
 DO  - 10.1109/TDSC.2024.3429271
 UR  - https://doi.org/10.1109/TDSC.2024.3429271
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Yusuf, R. F.
+AU  - Chaudhary, A.
+AU  - Choi, S.
+PY  - 2026
+TI  - SeqSQLi: Sequential SQL injection WAF bypass via deep reinforcement learning
+T2  - Electronics
+VL  - 15
+IS  - 22
+SP  - 5385
+DO  - 10.3390/electronics15225385
+UR  - https://doi.org/10.3390/electronics15225385
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Zhang, B.
+AU  - Liu, C.
+AU  - Ren, R.
+AU  - Wang, Q.
+AU  - Ren, J.
+PY  - 2026
+TI  - BWAFSQLi: Bypassing web application firewall with adversarial SQL injections
+T2  - ACM Transactions on Software Engineering and Methodology
+VL  - 35
+IS  - 9
+SP  - 1
+EP  - 44
+DO  - 10.1145/3788286
+UR  - https://doi.org/10.1145/3788286
+LA  - en
+ER  - 
+
+TY  - JOUR
+AU  - Zhang, T.
+AU  - Huang, H.
+AU  - Lu, Y.
+AU  - Zhu, K.
+AU  - Zhao, J.
+PY  - 2023
+TI  - State-sensitive black-box web application scanning for cross-site scripting vulnerability detection
+T2  - Applied Sciences
+VL  - 13
+IS  - 16
+SP  - 9212
+DO  - 10.3390/app13169212
+UR  - https://doi.org/10.3390/app13169212
 LA  - en
 ER  - 
 

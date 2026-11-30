@@ -15,7 +15,7 @@
 Curso **Seguridad de Tecnologías de Información** · Universidad Privada de Tacna · Ingeniería de Sistemas · 2026-II
 Docente: Dr. Renzo Alberto Taco Coayla
 
-🌐 **[Sitio del proyecto](https://andyladera.github.io/nginx-modsecurity-ha-waf/)**
+🌐 **[Sitio del proyecto](https://seguridad-de-ti.github.io/nginx-modsecurity-ha-waf/)**
 
 </div>
 

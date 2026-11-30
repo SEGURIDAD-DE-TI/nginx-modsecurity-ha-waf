@@ -1,19 +1,21 @@
 <div align="center">
 
-# 🛡️ Capa de Publicación Segura y de Alta Disponibilidad
+# 🛡️ Proxy inverso seguro de alta disponibilidad con WAF
 
-**Laboratorio de seguridad web con WAF redundante, segmentación y VPN con MFA**
+**ModSecurity + OWASP CRS sobre Nginx, con conmutación automática mediante Keepalived y evaluación automatizada**
 
-![Nginx](https://img.shields.io/badge/Nginx-1.30.6-009639?logo=nginx&logoColor=white)
-![ModSecurity](https://img.shields.io/badge/ModSecurity-3.0.16-D22128)
-![OWASP CRS](https://img.shields.io/badge/OWASP_CRS-4.30.0-000000?logo=owasp&logoColor=white)
-![OPNsense](https://img.shields.io/badge/OPNsense-26.7.8-D94F00)
-![Keepalived](https://img.shields.io/badge/Keepalived-2.4.3-blue)
-![Docker](https://img.shields.io/badge/Docker-29.9.3-2496ED?logo=docker&logoColor=white)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?logo=ubuntu&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-1.22.1-009639?logo=nginx&logoColor=white)
+![ModSecurity](https://img.shields.io/badge/ModSecurity-3.0.9-D22128)
+![OWASP CRS](https://img.shields.io/badge/OWASP_CRS-3.3.4-000000?logo=owasp&logoColor=white)
+![Keepalived](https://img.shields.io/badge/Keepalived-2.2.7-blue)
+![Debian](https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![VirtualBox](https://img.shields.io/badge/VirtualBox-7-183A61?logo=virtualbox&logoColor=white)
 
-Curso **Seguridad de TI** · Universidad Privada de Tacna · Ingeniería de Sistemas · 2026-II
+Curso **Seguridad de Tecnologías de Información** · Universidad Privada de Tacna · Ingeniería de Sistemas · 2026-II
 Docente: Dr. Renzo Alberto Taco Coayla
+
+🌐 **[Sitio del proyecto](https://andyladera.github.io/nginx-modsecurity-ha-waf/)**
 
 </div>
 
@@ -21,99 +23,105 @@ Docente: Dr. Renzo Alberto Taco Coayla
 
 ## 📌 ¿De qué trata?
 
-Un laboratorio de **4 máquinas virtuales** que demuestra cómo proteger una aplicación web con:
+Un laboratorio de **3 máquinas virtuales** que protege una aplicación web y mantiene el servicio ante la caída de un nodo:
 
-- 🔥 **OPNsense**: firewall, segmentación de redes y VPN con MFA
-- 🧱 **WAF redundante**: Nginx + ModSecurity v3 + OWASP CRS en dos proxies
-- 🔁 **Alta disponibilidad** de la capa proxy con keepalived (IP virtual compartida)
-- 💾 **Recuperación** de configuraciones con copias cifradas
-
-> La "Universidad X" es solo contexto hipotético. El prototipo usa una aplicación de laboratorio con datos sintéticos.
+- 🧱 **WAF**: Nginx + ModSecurity v3 + OWASP CRS (Paranoia Level 1) en dos proxies inversos
+- 🔁 **Alta disponibilidad**: Keepalived (VRRP unicast) mueve la IP virtual al proxy de respaldo si el principal falla
+- 📊 **Evaluación automatizada**: un script en Python repite cientos de veces las pruebas de seguridad, disponibilidad y rendimiento y calcula los indicadores con intervalos de confianza del 95 %
 
 ## 🏗️ Arquitectura
 
 ```mermaid
 flowchart LR
-    C[👤 Cliente de pruebas] -->|HTTPS 443| F[🔥 OPNsense<br/>Firewall + VPN]
-    F -->|NAT → VIP 10.10.10.10| P1[🧱 proxy1<br/>Nginx + WAF]
-    F -->|NAT → VIP 10.10.10.10| P2[🧱 proxy2<br/>Nginx + WAF]
+    C[👤 Cliente<br/>Windows] -->|HTTP 80| V((VIP<br/>192.168.56.100))
+    V --> P1[🧱 VM1 · MASTER<br/>Nginx + WAF]
+    V -.-> P2[🧱 VM2 · BACKUP<br/>Nginx + WAF]
     P1 <-.->|VRRP| P2
-    P1 -->|TCP 8080| A[📦 app-lab<br/>Juice Shop]
-    P2 -->|TCP 8080| A
+    P1 -->|8001 / 8002| A[📦 VM3<br/>Backend]
+    P2 -->|8001 / 8002| A
 ```
 
-Solo un proxy atiende la VIP a la vez; ambos mantienen el WAF activo.
+Solo un proxy atiende la VIP a la vez; ambos tienen el WAF activo y la misma configuración.
 
 ### 🖥️ Máquinas virtuales
 
-| VM | vCPU | RAM | Disco | Función |
-| :-- | :-: | :-: | :-: | :-- |
-| `firewall` | 2 | 4 GB | 20 GB | OPNsense, segmentación y VPN |
-| `proxy1` | 2 | 3 GB | 30 GB | Nginx, ModSecurity, CRS, keepalived |
-| `proxy2` | 2 | 3 GB | 30 GB | Respaldo de la VIP, mismos controles |
-| `app-lab` | 4 | 4 GB | 80 GB | Aplicación en Docker |
-| **Total** | **10** | **14 GB** | **160 GB** | |
+| VM | IP | vCPU | RAM | Función |
+| :-- | :-- | :-: | :-: | :-- |
+| `VM1-Master` | 192.168.56.11 | 2 | 1,5 GB | Proxy activo: Nginx, ModSecurity, CRS, Keepalived (prioridad 150) |
+| `VM2-Backup` | 192.168.56.12 | 1 | 1,5 GB | Proxy de respaldo con los mismos controles (prioridad 100) |
+| `VM3-Backend` | 192.168.56.13 | 1 | 1 GB | Aplicación web en dos instancias (puertos 8001 y 8002) |
+| **VIP** | 192.168.56.100 | — | — | IP del servicio, atendida por el proxy activo |
 
-### 🌐 Redes
+### 🔌 Escenarios de prueba
 
-| Zona | Subred | Equipos |
+| Puerto | Escenario | Uso |
+| :-: | :-- | :-- |
+| `80` | **E1** · con WAF | Servicio protegido |
+| `8080` | **E0** · sin WAF | Línea base para comparar (solo laboratorio) |
+
+## 🧪 Instrumentos de medición
+
+| Ficha | Dimensión | Diseño |
 | :-- | :-- | :-- |
-| WAN simulada | `192.168.56.0/24` | Cliente .1 · OPNsense .2 |
-| DMZ | `10.10.10.0/24` | VIP .10 · proxy1 .11 · proxy2 .12 |
-| Aplicaciones | `10.10.20.0/24` | app-lab .21 |
-| Gestión | `10.10.40.0/24` | GUI de OPNsense |
-| VPN | `10.10.60.0/24` | Administradores y consulta |
+| **FT-SEG-01** | Seguridad | 773 casos (473 ataques SQLi, XSS, LFI y RCE de SecLists + 300 benignos) enviados a E0 y E1 |
+| **FT-HA-02** | Alta disponibilidad | 60 ensayos: 30 apagados abruptos de VM1 y 30 desconexiones de su red, sondeo cada 100 ms |
+| **FT-REN-03** | Rendimiento | 120 ejecuciones de 20 s con `hey`: 3 niveles de concurrencia × E0/E1 × 20 repeticiones |
 
-## 🎯 Metas de validación
+## 📊 Resultados
 
-| Meta | Objetivo |
+| Indicador | Meta | Resultado | Veredicto |
+| :-- | :-: | :-: | :-: |
+| 🎯 Ataques bloqueados (TPR) | ≥ 90 % | **79,3 %** (IC 95 %: 75,4 – 82,7) | 🔴 Insuficiente |
+| ✅ Falsos positivos (FPR) | ≤ 1 % | **0,33 %** | 🟢 Excelente |
+| ⚡ Failover medio | ≤ 5 s | **3,4 s** · 100 % restablecidos | 🟡 Aceptable |
+| 📉 Pérdida de solicitudes (RLR) | ≤ 10 % | **4,94 %** | 🟢 Excelente |
+| ⏱️ Sobrecarga de RPS del WAF | ≤ 30 % | **57 %** · 0 % errores | 🔴 Insuficiente |
+
+- **Seguridad:** 100 % en inyección de comandos y 98,9 % en XSS; SQLi (49,6 %) y LFI (74,8 %) concentran los ataques no bloqueados.
+- **Alta disponibilidad:** VM2 asumió el servicio en los 60 ensayos.
+- **Rendimiento:** con WAF el sistema se satura en ~600 RPS frente a ~1900 RPS sin WAF.
+
+## 📂 Contenido del repositorio
+
+Este repositorio publica el sitio del proyecto con **GitHub Pages**.
+
+```
+index.html           sitio del proyecto (una sola página)
+assets/              estilos, scripts, favicon y gráficos de resultados
+docs/                documentos en PDF y referencias (.ris)
+files/               script de pruebas y datos comprimidos
+```
+
+### 📄 Documentos
+
+Cada tarjeta del sitio se activa automáticamente al subir su archivo con este nombre:
+
+| Documento | Archivo |
 | :-- | :-- |
-| ⚡ Conmutación del proxy | **≤ 5 s** con el WAF activo |
-| 🎯 Detección SQLi/XSS (CRS PL1) | **≥ 90 %** |
-| ✅ Falsos positivos | **≤ 2 %** |
-| ⏱️ Latencia p95 con vs. sin WAF | **< 50 ms** a 50 usuarios |
-| 🚫 Acceso directo al backend | Bloqueado desde la WAN |
-| 🔐 Administración | Solo por VPN con MFA |
+| Artículo científico (IMRD) | `docs/articulo-imrd.pdf` |
+| Diapositivas | `docs/diapositivas.pdf` |
+| Manual de despliegue | `docs/manual-despliegue.pdf` |
+| Manual de usuario | `docs/manual-usuario.pdf` |
+| Instrumentos de medición | `docs/instrumentos-medicion.pdf` |
+| Informe de ejecución | `docs/informe-ejecucion.pdf` |
+| Referencias | `docs/referencias.ris` |
+| Script de pruebas y corpus | `files/waf_bench.zip` |
+| Datos crudos y resultados | `files/datos-resultados.zip` |
 
-Se ejecutarán **14 casos de prueba** (PT-01 a PT-13 y PT-04b) con el dataset HTTP CSIC 2010.
-
-## 🔒 Seguridad y recuperación
-
-- Segmentación por zonas con política de **denegar por defecto**
-- HTTPS (TLS 1.2/1.3), VPN con certificado + TOTP, cuentas individuales y RBAC
-- Copias cifradas de configuraciones: **RPO 24 h · RTO 2 h**
-- Secretos y claves privadas **fuera del repositorio**
-
-## 🚧 Estado del proyecto
-
-| Fase | Estado |
-| :-- | :-: |
-| Diseño (Unidad II) | ✅ Completo |
-| Prototipo preliminar | ✅ Verificado |
-| Validación final (Unidad III) | ⏳ Pendiente |
-
-**Prototipo preliminar:** CRS bloquea una SQLi con la regla `942160` (HTTP 403) y `proxy2` asume la VIP en ~1 s al caer `proxy1`, manteniendo el WAF activo.
+Para ver el sitio en local: `python -m http.server 8000` y abrir `http://localhost:8000`.
 
 ## ⚠️ Limitaciones
 
-- Un solo equipo físico: si se apaga, se pierden las cuatro VM
-- Firewall y aplicación no son redundantes; la HA cubre solo la capa proxy
-- Sin monitoreo centralizado; tráfico proxy → backend en HTTP interno
-
-## 💰 Costo estimado (ciclo de 4 semanas)
-
-**TCO S/ 4 289,60** (incluye trabajo valorizado) · efectivo incremental **S/ 489,60**
-
-## 📚 Enlaces
-
-📁 [Informe, diagramas y evidencias en Google Drive](https://drive.google.com/drive/folders/15zeA5zHhnOo8clLq_9IcmiTSu33IPfX1?usp=sharing)
+- Un solo equipo físico ejecuta las tres VM y el generador de carga: si se apaga, se pierde todo el laboratorio
+- La alta disponibilidad cubre solo la capa proxy; el backend no es redundante
+- Solo se evaluó Paranoia Level 1 del CRS; el laboratorio usa HTTP sin TLS
 
 ## 👥 Integrantes
 
 | Nombre | Código |
 | :-- | :-: |
 | Calizaya Ladera, Andy Michael | 2022074258 |
-| Camac Melendez, Cesar Nikolas | 2021072620 |
+| Camac Melendez, Cesar Nikolas | 2022074262 |
 | Castillo Mamani, Diego Fernando | 2022073895 |
 | Colque Ponce, Sergio Alberto | 2022073503 |
 | Ancco Suaña, Bruno Enrique | 2023077472 |

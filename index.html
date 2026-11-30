@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAF HA · Proxy inverso seguro con ModSecurity y Nginx</title>
+  <meta name="description" content="Proyecto de Seguridad de Tecnologías de Información (UPT): proxy inverso de alta disponibilidad con WAF ModSecurity + OWASP CRS, Nginx y Keepalived. Artículo, manuales, resultados y evidencias.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // tema guardado antes de pintar, para evitar parpadeo
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="brand" href="#inicio">waf<span>://</span>ha</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#resumen">Resumen</a></li>
+      <li><a href="#arquitectura">Arquitectura</a></li>
+      <li><a href="#metodologia">Metodología</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#documentos">Documentos</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+    </ul>
+    <div>
+      <button class="theme-btn" id="theme-btn" aria-label="Cambiar tema claro u oscuro">◐</button>
+      <button class="theme-btn menu-btn" id="menu-btn" aria-label="Abrir menú">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="inicio">
+
+  <!-- ============================================================ HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Seguridad de Tecnologías de Información · UPT 2026</div>
+        <h1>Proxy inverso seguro de alta disponibilidad con WAF</h1>
+        <p class="lead">Dos proxies Nginx con ModSecurity y OWASP CRS en configuración activo–pasivo con Keepalived, evaluados con pruebas automatizadas de seguridad, disponibilidad y rendimiento.</p>
+        <div class="tags">
+          <span class="tag">Nginx 1.22</span>
+          <span class="tag">ModSecurity v3</span>
+          <span class="tag">OWASP CRS 3.3.4</span>
+          <span class="tag">Keepalived · VRRP</span>
+          <span class="tag">Debian 12</span>
+          <span class="tag">Python</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#documentos">Ver documentos</a>
+          <a class="btn" id="repo-link" href="https://github.com/andyladera/nginx-modsecurity-ha-waf" target="_blank" rel="noopener">Repositorio GitHub</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Ejemplo de bloqueo del WAF">
+        <div class="terminal-bar"><i></i><i></i><i></i></div>
+<pre><span class="t-m"># solicitud legítima a la VIP</span>
+<span class="t-p">$</span> curl -I http://192.168.56.100/
+HTTP/1.1 <span class="t-ok">200 OK</span>
+X-Served-By: vm1
+
+<span class="t-m"># inyección SQL</span>
+<span class="t-p">$</span> curl "…/search?q=' OR '1'='1"
+HTTP/1.1 <span class="t-no">403 Forbidden</span>
+
+<span class="t-m"># VM1 cae → VM2 asume la VIP</span>
+<span class="t-p">$</span> curl -I http://192.168.56.100/
+HTTP/1.1 <span class="t-ok">200 OK</span>
+X-Served-By: vm2   <span class="t-m">failover ≈ 3,4 s</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ RESUMEN -->
+  <section id="resumen">
+    <div class="wrap grid-2">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <h2>Resumen</h2>
+        <p>Síntesis del artículo científico (formato IMRD).</p>
+      </div>
+      <div class="abstract">
+        <!-- ESPACIO: reemplazar por el resumen final del artículo IMRD -->
+        <p>Las aplicaciones web expuestas a Internet necesitan protección frente a ataques de la capa de aplicación sin sacrificar su disponibilidad. Este proyecto implementa un proxy inverso con firewall de aplicaciones web (ModSecurity v3 y OWASP CRS) sobre Nginx, replicado en dos nodos con Keepalived para conmutar automáticamente ante fallas.</p>
+        <p>La solución se evaluó con tres instrumentos automatizados: 1546 solicitudes de un corpus de 473 ataques y 300 solicitudes legítimas, 60 ensayos de falla del nodo principal y 120 mediciones de carga con y sin WAF.</p>
+        <p>El WAF bloqueó el 79,3 % de los ataques con 0,33 % de falsos positivos; el servicio se restableció en el 100 % de los ensayos con un failover medio de 3,4 s; y la inspección redujo el throughput en un 57 % en el entorno de laboratorio.</p>
+        <div class="keywords"><b>Palabras clave:</b> WAF, ModSecurity, OWASP CRS, proxy inverso, alta disponibilidad, VRRP.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ ARQUITECTURA -->
+  <section id="arquitectura">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <h2>Arquitectura</h2>
+        <p>Tres máquinas virtuales en una red privada. La IP virtual siempre la atiende el proxy activo.</p>
+      </div>
+      <div class="arch">
+        <svg viewBox="0 0 900 300" role="img" aria-label="Cliente hacia la VIP 192.168.56.100; VM1 maestro y VM2 respaldo sincronizados por VRRP; ambos reenvían al backend VM3 con dos instancias.">
+          <!-- cliente -->
+          <rect class="box" x="10" y="115" width="130" height="70" rx="8"/>
+          <text x="75" y="145" text-anchor="middle" font-size="14">Cliente</text>
+          <text class="sub" x="75" y="165" text-anchor="middle">HTTP :80</text>
+          <!-- VIP -->
+          <rect class="box vip" x="185" y="115" width="150" height="70" rx="8"/>
+          <text x="260" y="145" text-anchor="middle" font-size="14">VIP</text>
+          <text class="sub" x="260" y="165" text-anchor="middle">192.168.56.100</text>
+          <!-- VM1 / VM2 -->
+          <rect class="box hl" x="390" y="30" width="230" height="90" rx="8"/>
+          <text x="505" y="60" text-anchor="middle" font-size="14">VM1 · MASTER</text>
+          <text class="sub" x="505" y="80" text-anchor="middle">Nginx + ModSecurity + CRS</text>
+          <text class="sub" x="505" y="98" text-anchor="middle">.11 · prioridad 150</text>
+          <rect class="box" x="390" y="180" width="230" height="90" rx="8"/>
+          <text x="505" y="210" text-anchor="middle" font-size="14">VM2 · BACKUP</text>
+          <text class="sub" x="505" y="230" text-anchor="middle">Nginx + ModSecurity + CRS</text>
+          <text class="sub" x="505" y="248" text-anchor="middle">.12 · prioridad 100</text>
+          <!-- backend -->
+          <rect class="box" x="690" y="105" width="200" height="90" rx="8"/>
+          <text x="790" y="135" text-anchor="middle" font-size="14">VM3 · Backend</text>
+          <text class="sub" x="790" y="155" text-anchor="middle">.13 · :8001 / :8002</text>
+          <text class="sub" x="790" y="173" text-anchor="middle">2 instancias</text>
+          <!-- wires -->
+          <path class="wire" d="M140 150 H185"/>
+          <path class="wire" d="M335 150 H362 V75 H390"/>
+          <path class="wire" d="M362 150 V225 H390" stroke-dasharray="3 4"/>
+          <path class="wire" d="M620 75 H655 V150 H690"/>
+          <path class="wire" d="M620 225 H655 V150"/>
+          <path class="wire vrrp" d="M505 120 V180"/>
+          <text class="sub" x="515" y="155">VRRP</text>
+        </svg>
+        <div class="legend"><span>Tráfico HTTP</span><span class="l-vrrp">Heartbeat VRRP (unicast)</span></div>
+      </div>
+      <div class="table-scroll"><table class="spec">
+        <thead><tr><th>Componente</th><th>Función</th><th>Recursos</th></tr></thead>
+        <tbody>
+          <tr><td>VM1-Master</td><td>Proxy activo: termina las conexiones, inspecciona cada solicitud con el CRS y la reenvía al backend.</td><td>2 vCPU · 1,5 GB</td></tr>
+          <tr><td>VM2-Backup</td><td>Proxy en espera con la misma configuración; asume la VIP si VM1 o Nginx fallan.</td><td>1 vCPU · 1,5 GB</td></tr>
+          <tr><td>VM3-Backend</td><td>Aplicación web en dos instancias balanceadas por los proxies.</td><td>1 vCPU · 1 GB</td></tr>
+          <tr><td>:80 / :8080</td><td>E1 con WAF (servicio) y E0 sin WAF (solo control para las pruebas).</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ METODOLOGÍA -->
+  <section id="metodologia">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <h2>Metodología</h2>
+        <p>Tres instrumentos de medición ejecutados de forma automatizada con <code>waf_bench.py</code>, con repeticiones e intervalos de confianza del 95 %.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="code-id">FT-SEG-01</div>
+          <h3>Seguridad</h3>
+          <p>773 casos (473 ataques SQLi, XSS, recorrido de directorios e inyección de comandos; 300 benignos) enviados con y sin WAF. Indicadores: TPR, FNR y FPR.</p>
+        </div>
+        <div class="card">
+          <div class="code-id">FT-HA-02</div>
+          <h3>Alta disponibilidad</h3>
+          <p>60 ensayos: apagado abrupto de VM1 y desconexión de su red, con sondeo cada 100 ms. Indicadores: failover, pérdida de solicitudes (RLR) y failback.</p>
+        </div>
+        <div class="card">
+          <div class="code-id">FT-REN-03</div>
+          <h3>Rendimiento</h3>
+          <p>120 ejecuciones de 20 s con hey: 3 niveles de concurrencia × con/sin WAF × 20 repeticiones. Indicadores: RPS, latencia media y p95, sobrecarga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ RESULTADOS -->
+  <section id="resultados">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <h2>Resultados</h2>
+        <p>Valores obtenidos el 29/11/2026. El veredicto de cada ficha corresponde a su indicador más débil.</p>
+      </div>
+      <div class="grid-4">
+        <div class="kpi"><div class="label">TPR · ataques bloqueados</div><div class="value">79,3 %</div><div class="note">IC 95 %: 75,4 – 82,7</div></div>
+        <div class="kpi"><div class="label">FPR · falsos positivos</div><div class="value">0,33 %</div><div class="note">1 de 300 legítimas</div></div>
+        <div class="kpi"><div class="label">Failover medio</div><div class="value">3,4 s</div><div class="note">100 % restablecidos · RLR 4,94 %</div></div>
+        <div class="kpi"><div class="label">Sobrecarga RPS</div><div class="value">57 %</div><div class="note">0 % errores</div></div>
+      </div>
+
+      <div class="result-block">
+        <div class="card">
+          <h3>Seguridad <span class="verdict v-bad">Insuficiente</span></h3>
+          <p>Bloqueo total de la inyección de comandos (100 %) y casi total del XSS (98,9 %). SQLi (49,6 %) y recorrido de directorios (74,8 %) concentran los ataques no bloqueados: parte son fragmentos del corpus sin capacidad de ataque y parte evasiones reales a Paranoia Level 1.</p>
+        </div>
+        <figure class="figure"><img src="assets/img/seg_tasas.png" alt="Tasa de bloqueo por tipo de ataque con intervalos de confianza" loading="lazy"><figcaption>Tasa de bloqueo por tipo (IC 95 %).</figcaption></figure>
+      </div>
+      <div class="result-block">
+        <div class="card">
+          <h3>Alta disponibilidad <span class="verdict v-mid">Aceptable</span></h3>
+          <p>En los 60 ensayos VM2 asumió el servicio. Failover medio de 3448 ms (M1 apagado: 3916 ms; M2 red: 2980 ms) y pérdida de 4,94 % de las solicitudes en la ventana de 60 s.</p>
+        </div>
+        <figure class="figure"><img src="assets/img/ha_failover.png" alt="Distribución del failover por método de falla" loading="lazy"><figcaption>Distribución del failover por método.</figcaption></figure>
+      </div>
+      <div class="result-block">
+        <div class="card">
+          <h3>Rendimiento <span class="verdict v-bad">Insuficiente</span></h3>
+          <p>Con WAF el sistema se satura en ~600 RPS frente a ~1900 RPS sin WAF; la latencia media se duplica. Es el costo de evaluar el CRS en cada solicitud en una VM de 2 vCPU.</p>
+        </div>
+        <figure class="figure"><img src="assets/img/ren_rps_latencia.png" alt="RPS y latencia por carga, con y sin WAF" loading="lazy"><figcaption>RPS y latencia por carga, E0 (sin WAF) vs E1 (con WAF).</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ DOCUMENTOS -->
+  <section id="documentos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">05</div>
+        <h2>Documentos y evidencias</h2>
+        <p>Cada tarjeta se activa automáticamente cuando su archivo se sube a la carpeta indicada.</p>
+      </div>
+      <!--
+        Para activar una tarjeta: copiar el archivo con exactamente el nombre de data-file.
+        data-view="false" oculta el botón «Ver» (archivos que el navegador no muestra: .ris, .zip, .docx).
+      -->
+      <div class="grid-3" id="docs">
+        <article class="doc" data-file="docs/articulo-imrd.pdf">
+          <div class="doc-top"><span class="ext">PDF</span><span class="status">…</span></div>
+          <h3>Artículo científico (IMRD)</h3>
+          <p>Introducción, métodos, resultados y discusión del proyecto.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="docs/diapositivas.pdf">
+          <div class="doc-top"><span class="ext">PDF</span><span class="status">…</span></div>
+          <h3>Diapositivas</h3>
+          <p>Presentación del proyecto para la sustentación.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="docs/manual-despliegue.pdf">
+          <div class="doc-top"><span class="ext">PDF</span><span class="status">…</span></div>
+          <h3>Manual de despliegue</h3>
+          <p>Instalación y configuración de las tres máquinas virtuales paso a paso.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="docs/manual-usuario.pdf">
+          <div class="doc-top"><span class="ext">PDF</span><span class="status">…</span></div>
+          <h3>Manual de usuario</h3>
+          <p>Operación, verificación, mantenimiento y solución de problemas.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="docs/instrumentos-medicion.pdf">
+          <div class="doc-top"><span class="ext">PDF</span><span class="status">…</span></div>
+          <h3>Instrumentos de medición</h3>
+          <p>Fichas FT-SEG-01, FT-HA-02 y FT-REN-03 con los resultados registrados.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="docs/informe-ejecucion.pdf">
+          <div class="doc-top"><span class="ext">PDF</span><span class="status">…</span></div>
+          <h3>Informe de ejecución</h3>
+          <p>Evidencias de la implementación, ejecución de las pruebas e incidencias.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="docs/referencias.ris" data-view="false">
+          <div class="doc-top"><span class="ext">RIS</span><span class="status">…</span></div>
+          <h3>Referencias (RIS)</h3>
+          <p>Bibliografía para importar en Zotero, Mendeley o EndNote.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="files/waf_bench.zip" data-view="false">
+          <div class="doc-top"><span class="ext">ZIP</span><span class="status">…</span></div>
+          <h3>Script de pruebas</h3>
+          <p><code>waf_bench.py</code>, requisitos y corpus de ataques.</p>
+          <div class="doc-actions"></div>
+        </article>
+        <article class="doc" data-file="files/datos-resultados.zip" data-view="false">
+          <div class="doc-top"><span class="ext">ZIP</span><span class="status">…</span></div>
+          <h3>Datos y resultados</h3>
+          <p>CSV crudos de las tres pruebas, <code>resumen.xlsx</code> y gráficos.</p>
+          <div class="doc-actions"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ REFERENCIAS -->
+  <section id="referencias">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">06</div>
+        <h2>Referencias</h2>
+        <p>Artículos que sustentan el proyecto.</p>
+      </div>
+      <div class="ris-bar">
+        <span>Bibliografía completa en formato RIS</span>
+        <a class="btn" id="ris-btn" href="docs/referencias.ris" download aria-disabled="true">Descargar .ris</a>
+      </div>
+      <!-- ESPACIO: una <li> por artículo. Formato: autores (año). Título. Revista. + enlace DOI -->
+      <ol class="refs">
+        <li><span class="placeholder">Referencia pendiente: autores (año). Título del artículo. Revista, volumen(número), páginas.</span><a class="ref-link" href="#" aria-disabled="true">DOI →</a></li>
+        <li><span class="placeholder">Referencia pendiente.</span><a class="ref-link" href="#" aria-disabled="true">DOI →</a></li>
+        <li><span class="placeholder">Referencia pendiente.</span><a class="ref-link" href="#" aria-disabled="true">DOI →</a></li>
+        <li><span class="placeholder">Referencia pendiente.</span><a class="ref-link" href="#" aria-disabled="true">DOI →</a></li>
+        <li><span class="placeholder">Referencia pendiente.</span><a class="ref-link" href="#" aria-disabled="true">DOI →</a></li>
+      </ol>
+      <div class="tools">
+        <a class="btn" href="https://github.com/owasp-modsecurity/ModSecurity" target="_blank" rel="noopener">ModSecurity</a>
+        <a class="btn" href="https://coreruleset.org/" target="_blank" rel="noopener">OWASP CRS</a>
+        <a class="btn" href="https://nginx.org/" target="_blank" rel="noopener">Nginx</a>
+        <a class="btn" href="https://www.keepalived.org/" target="_blank" rel="noopener">Keepalived</a>
+        <a class="btn" href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener">SecLists</a>
+        <a class="btn" href="https://github.com/rakyll/hey" target="_blank" rel="noopener">hey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ EQUIPO -->
+  <section id="equipo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">07</div>
+        <h2>Equipo</h2>
+        <p>Escuela Profesional de Ingeniería de Sistemas · Universidad Privada de Tacna.</p>
+      </div>
+      <div class="team">
+        <div class="member">Ancco Suaña, Bruno Enrique<small>Integrante</small></div>
+        <div class="member">Camac Melendez, Cesar Nikolas<small>Integrante</small></div>
+        <div class="member">Colque Ponce, Sergio Alberto<small>Integrante</small></div>
+        <div class="member">Calizaya Ladera, Andy Michael<small>Integrante</small></div>
+        <div class="member">Castillo Mamani, Diego Fernando<small>Integrante</small></div>
+        <div class="member">Dr. Renzo Alberto Taco Coayla<small>Docente</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Seguridad de Tecnologías de Información · Tacna, Perú · 2026</span>
+    <span class="mono">waf://ha</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

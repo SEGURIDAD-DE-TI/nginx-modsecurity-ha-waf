@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Detección de ataques, conmutación por error y sobrecarga de rendimiento de ModSecurity con OWASP CRS en proxies inversos redundantes: evaluación experimental</title>
+<meta name="author" content="Calizaya Ladera, A. M.; Camac Melendez, C. N.; Castillo Mamani, D. F.; Colque Ponce, S. A.; Ancco Suaña, B. E.">
+<meta name="keywords" content="firewall de aplicaciones web, ModSecurity, OWASP CRS, proxy inverso, alta disponibilidad, VRRP, evaluación experimental">
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 17mm 20mm 17mm;
+    @top-left { content: "Artículo original"; font: italic 7.5pt "Cambria", "Times New Roman", serif; color: #555; }
+    @top-right { content: "Calizaya Ladera et al. · WAF en proxies inversos redundantes"; font: italic 7.5pt "Cambria", "Times New Roman", serif; color: #555; }
+    @bottom-center { content: counter(page) " de " counter(pages); font: 8pt "Cambria", "Times New Roman", serif; color: #444; }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  html { font-family: "Cambria", "Times New Roman", serif; font-size: 9.6pt; line-height: 1.36; color: #111; }
+  body { margin: 0; }
+  h1, h2, h3, .sans { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
+
+  /* ---------- portada ---------- */
+  .franja { display: flex; justify-content: space-between; border-bottom: 2px solid #1f4e79; padding-bottom: 4px; margin-bottom: 14px; font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #1f4e79; letter-spacing: .02em; }
+  .tipo { font-family: "Calibri", "Segoe UI", Arial, sans-serif; text-transform: uppercase; font-size: 8pt; letter-spacing: .12em; color: #c55a11; font-weight: 700; margin: 0 0 6px; }
+  h1 { font-size: 17pt; line-height: 1.18; margin: 0 0 6px; color: #0f2a44; font-weight: 700; }
+  .titulo-en { font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 11pt; font-style: italic; color: #444; margin: 0 0 12px; line-height: 1.25; }
+  .autores { font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 10.5pt; margin: 0 0 4px; }
+  .afiliacion { font-size: 8.3pt; color: #333; margin: 0 0 12px; }
+  .resumen { border-top: 1px solid #999; border-bottom: 1px solid #999; padding: 8px 0 6px; margin: 0 0 6px; font-size: 8.8pt; line-height: 1.33; text-align: justify; hyphens: auto; }
+  .resumen h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 4px; color: #1f4e79; }
+  .resumen p { margin: 0 0 3px; }
+  .resumen b.r { font-family: "Calibri", "Segoe UI", Arial, sans-serif; color: #1f4e79; }
+  .pc { margin: 5px 0 0; font-size: 8.6pt; }
+  .pc b { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .meta { font-size: 7.8pt; color: #444; margin: 6px 0 12px; }
+
+  /* ---------- cuerpo ---------- */
+  .cuerpo { column-count: 2; column-gap: 7mm; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
+  .cuerpo p { margin: 0 0 5px; text-indent: 1.1em; }
+  .cuerpo h2 + p, .cuerpo h3 + p, .cuerpo figure + p, .cuerpo .tabla + p, .cuerpo .sin { text-indent: 0; }
+  .cuerpo h2 { font-size: 10.8pt; color: #0f2a44; margin: 11px 0 5px; break-after: avoid; text-transform: none; }
+  .cuerpo h3 { font-size: 9.6pt; font-style: italic; font-weight: 700; color: #1f4e79; margin: 8px 0 4px; break-after: avoid; }
+  .ancho { column-span: all; }
+  figure { margin: 8px 0 10px; break-inside: avoid; }
+  figure img, figure svg { display: block; width: 100%; height: auto; }
+  figcaption, .tabla .cap { font-size: 8.1pt; line-height: 1.3; text-align: left; margin-top: 4px; }
+  figcaption b, .tabla .cap b { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
+  .tabla { margin: 8px 0 10px; break-inside: avoid; }
+  .tabla .cap { margin: 0 0 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 7.9pt; line-height: 1.25; }
+  thead th { border-top: 1.2px solid #111; border-bottom: .8px solid #111; font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-weight: 700; text-align: left; padding: 3px 4px; vertical-align: bottom; }
+  tbody td { padding: 2.2px 4px; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 1.2px solid #111; }
+  tr.sub td { border-top: .5px solid #888; font-weight: 700; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .nota { font-size: 7.3pt; color: #333; margin-top: 3px; line-height: 1.25; }
+  .ec { text-align: center; margin: 5px 0 6px; font-style: italic; text-indent: 0 !important; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.2pt; }
+  ul.lista { margin: 2px 0 6px; padding-left: 15px; }
+  ul.lista li { margin-bottom: 2px; }
+
+  /* ---------- secciones finales ---------- */
+  .declaraciones { font-size: 8.3pt; line-height: 1.32; text-align: left; }
+  .declaraciones p { text-indent: 0 !important; margin: 0 0 4px; }
+  .declaraciones b { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
+  ol.refs { list-style: none; padding: 0; margin: 0; font-size: 7.6pt; line-height: 1.27; text-align: left; hyphens: none; }
+  ol.refs li { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 2.4px; break-inside: avoid; overflow-wrap: anywhere; }
+  a { color: #1f4e79; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="franja"><span>Seguridad de Tecnologías de Información · Universidad Privada de Tacna</span><span>2026-II</span></div>
+
+<p class="tipo">Artículo original · Investigación experimental</p>
+<h1>Detección de ataques, conmutación por error y sobrecarga de rendimiento de ModSecurity con OWASP CRS en proxies inversos redundantes: evaluación experimental</h1>
+<p class="titulo-en">Attack detection, failover and performance overhead of ModSecurity with the OWASP CRS on redundant reverse proxies: an experimental evaluation</p>
+
+<p class="autores">Andy Michael Calizaya Ladera, Cesar Nikolas Camac Melendez, Diego Fernando Castillo Mamani, Sergio Alberto Colque Ponce y Bruno Enrique Ancco Suaña</p>
+<p class="afiliacion">Escuela Profesional de Ingeniería de Sistemas, Facultad de Ingeniería, Universidad Privada de Tacna, Tacna, Perú.</p>
+
+<section class="resumen">
+  <div class="dos">
+    <div>
+      <h2>Resumen</h2>
+      <p><b class="r">Contexto.</b> Los firewalls de aplicaciones web (WAF) basados en firmas protegen servicios expuestos a Internet, pero su eficacia, su efecto sobre la disponibilidad y su costo de rendimiento rara vez se miden juntos en una misma arquitectura.</p>
+      <p><b class="r">Objetivo.</b> Cuantificar la detección, la recuperación ante fallas y la sobrecarga de un WAF de código abierto desplegado en dos proxies inversos redundantes.</p>
+      <p><b class="r">Método.</b> Se construyó un laboratorio virtualizado con dos proxies Nginx 1.22.1 con ModSecurity 3.0.9 y OWASP CRS 3.3.4 (nivel de paranoia 1), una IP virtual gestionada por Keepalived (VRRP) y un backend con dos instancias. Con un script automatizado se ejecutaron tres experimentos: 773 solicitudes GET (473 ataques y 300 legítimas) enviadas con y sin WAF, 60 fallas inducidas del proxy principal y 120 mediciones de carga con 10, 25 y 50 conexiones concurrentes. Los resultados se reportan con intervalos de confianza del 95 % (IC 95 %).</p>
+      <p><b class="r">Resultados.</b> El WAF bloqueó el 79,3 % de los ataques (IC 95 %: 75,4–82,7 %) con 0,33 % de falsos positivos; la detección fue de 100 % en inyección de comandos, 98,9 % en XSS, 74,8 % en recorrido de directorios y 49,6 % en inyección SQL. El nodo de respaldo restableció el servicio en los 60 ensayos, con una conmutación media de 3,45 s (mediana 3,0 s) y una pérdida de 4,94 % de las solicitudes. La inspección redujo el rendimiento entre 44 % y 68 % y saturó el proxy en unas 600 solicitudes por segundo.</p>
+      <p><b class="r">Conclusiones.</b> La redundancia con VRRP preservó la protección durante las fallas, pero el nivel de paranoia 1 deja pasar variantes de inyección SQL y la inspección es el cuello de botella de la arquitectura.</p>
+      <p class="pc"><b>Palabras clave:</b> firewall de aplicaciones web; ModSecurity; OWASP CRS; proxy inverso; alta disponibilidad; VRRP; evaluación experimental.</p>
+    </div>
+    <div lang="en">
+      <h2>Abstract</h2>
+      <p><b class="r">Background.</b> Signature-based web application firewalls (WAFs) protect Internet-facing services, but their effectiveness, their effect on availability and their performance cost are seldom measured together on a single architecture.</p>
+      <p><b class="r">Objective.</b> To quantify the detection, failure recovery and overhead of an open-source WAF deployed on two redundant reverse proxies.</p>
+      <p><b class="r">Method.</b> A virtualised testbed was built with two Nginx 1.22.1 proxies running ModSecurity 3.0.9 and OWASP CRS 3.3.4 (paranoia level 1), a virtual IP managed by Keepalived (VRRP) and a two-instance backend. An automated script ran three experiments: 773 GET requests (473 attacks and 300 legitimate) sent with and without the WAF, 60 induced failures of the primary proxy and 120 load runs at 10, 25 and 50 concurrent connections. Results are reported with 95% confidence intervals (95% CI).</p>
+      <p><b class="r">Results.</b> The WAF blocked 79.3% of attacks (95% CI: 75.4–82.7%) with a 0.33% false-positive rate; detection was 100% for command injection, 98.9% for XSS, 74.8% for path traversal and 49.6% for SQL injection. The backup node restored service in all 60 trials, with a mean failover of 3.45 s (median 3.0 s) and 4.94% request loss. Inspection reduced throughput by 44–68% and saturated the proxy at about 600 requests per second.</p>
+      <p><b class="r">Conclusions.</b> VRRP redundancy preserved protection during failures, but paranoia level 1 misses SQL injection variants and inspection is the bottleneck of the architecture.</p>
+      <p class="pc"><b>Keywords:</b> web application firewall; ModSecurity; OWASP CRS; reverse proxy; high availability; VRRP; experimental evaluation.</p>
+    </div>
+  </div>
+</section>
+<p class="meta">Experimentos realizados el 29 de noviembre de 2026. Datos, scripts y configuraciones disponibles en https://github.com/SEGURIDAD-DE-TI/nginx-modsecurity-ha-waf.</p>
+
+<main class="cuerpo">
+
+<h2>1. Introducción</h2>
+
+<p>Las aplicaciones web concentran buena parte de los servicios que una organización expone a Internet y, con ellos, la superficie de ataque de la capa de aplicación. En el ámbito universitario el problema es visible: un análisis de 204 dominios universitarios turcos encontró un uso extendido de WAF, mayoritariamente como servicio en la nube y con casos de configuración incorrecta (Parmaksız, 2026), y la evaluación de un WAF en el servidor web de una universidad con la metodología OWASP mostró que su protección depende de cómo se configure (Cárdenas Rosero et al., 2025). La práctica habitual consiste en interponer un proxy inverso que inspecciona el tráfico antes de que alcance la aplicación (Kara, 2026; Sime et al., 2025), un patrón que también se ha empleado para proteger servicios internos en arquitecturas de confianza cero (Lakhno et al., 2022), para ofrecer protección como servicio con solo apuntar a la URL del sitio (Fujii et al., 2025) y para mitigar amenazas del lado del cliente como los <i>e-skimmers</i> (Rus et al., 2024) o el malware web mediante funciones de red virtualizadas (Mauricio y Rubinstein, 2023).</p>
+
+<p>Ese mismo proxy se convierte en un punto único de falla. Godinho et al. (2023) describen un ataque durante un examen en línea que elevó el tráfico de unos 30–50 Mbps a 800 Mbps; el proxy principal siguió activo sin prestar el servicio y la comprobación basada en la presencia del proceso no provocó la recuperación esperada. La redundancia de primer salto con VRRP, HSRP o GLBP (Mudhoep et al., 2021) y el balanceo con algoritmos de menor número de conexiones (Prinafsika et al., 2025) son respuestas conocidas para la continuidad, y los estudios sobre Nginx muestran que la configuración del servidor y el algoritmo de balanceo condicionan el rendimiento (Gardner et al., 2021; Han y Ye, 2023; Ma y Chi, 2022; Wang y Kai, 2021). En plataformas orquestadas se han propuesto además el escalado horizontal con métricas propias (Zhou y Yong, 2024) y el estudio del envejecimiento del software (Costa et al., 2023), mientras que el consumo de recursos de la inspección depende de la carga y de los componentes desplegados (de Oliveira et al., 2025).</p>
+
+<p>Los WAF de código abierto más difundidos combinan ModSecurity con el OWASP Core Rule Set (CRS), un conjunto de firmas cuya agresividad se regula con el nivel de paranoia (PL). Las firmas detectan bien los patrones conocidos, pero su capacidad frente a ataques web es limitada cuando el atacante introduce variantes (Díaz-Verdejo et al., 2022); por eso se han propuesto detectores híbridos que combinan firmas y comportamiento (Kwon et al., 2022) y se recomienda comparar los modelos de aprendizaje automático con una línea base de firmas (Schrötter et al., 2024). La literatura sobre WAF con aprendizaje automático es amplia: redes profundas sobre solicitudes HTTP (Dawadi et al., 2023; Shaheed y Kurdy, 2022; Toprak y Yavuz, 2022), aprendizaje <i>zero-shot</i> (Demirel y Sandikkaya, 2023), transformadores sobre la URL (Deshpande y Singh, 2024), clasificación multietiqueta (Chindrus y Caruntu, 2025), perfilado del atacante (Shahid et al., 2022), WAF con inteligencia artificial (Durmuşkaya y Bayraklı, 2025; Román-Gallego et al., 2023) y umbrales calibrados por clase en tráfico JSON (Taqi et al., 2026). Para la inyección SQL se han usado autoencoders recurrentes (Alghawazi et al., 2023), aprendizaje semántico (Lu et al., 2023), redes BERT–LSTM (Liu y Dai, 2024), otras arquitecturas profundas (Sun et al., 2023; Tadhani et al., 2024), consenso entre vistas (Kakisim, 2024) y modelos clásicos con preprocesamiento propio (Rosca et al., 2025); para XSS, aprendizaje automático (Alhamyani y Alshammari, 2024), herramientas de detección (Alsaffar et al., 2022), verificación combinada de tráfico y carga útil (Lu et al., 2022), modelos RNN–CNN (Odeh y Abu Taleb, 2024) y escaneo de caja negra sensible al estado (Zhang et al., 2023); y para URL maliciosas, ensambles con inteligencia de amenazas (Alsaedi et al., 2022) y clasificación asociativa (Kumi et al., 2021). En detección de intrusiones web se han estudiado igualmente el aprendizaje automático (Abdou Vadhil et al., 2024), las características de flujo parcial (Wang et al., 2024), la elección de conjuntos de datos (Protić y Stanković, 2023) y la vulnerabilidad de estos modelos a ataques adversariales (Sharma y Chen, 2024). Estos trabajos usan conjuntos de datos distintos entre sí, por lo que no fijan una tasa de detección esperable para ModSecurity con CRS.</p>
+
+<p>La evasión es el frente más activo. Se han generado inyecciones SQL adversariales con aprendizaje por refuerzo (Guan et al., 2023; Hemmati y Hadavi, 2022; Yusuf et al., 2026), contra WAF comerciales (Qu et al., 2024) y conservando la semántica del ataque (Zhang et al., 2026), y se han propuesto defensas como la mutación de cargas para reforzar el WAF (Wu et al., 2025), el aprendizaje adversarial aplicado a las reglas de ModSecurity (Floris et al., 2025), gramáticas intermedias frente a SQLi (Coscia et al., 2024) y WAF basados en redes definidas por software (Alotaibi y Vassilakis, 2023). Las divergencias entre frontend y backend al interpretar HTTP también permiten el <i>request smuggling</i> (Huang et al., 2022). Para evaluar un WAF se han usado generadores de casos guiados por retroalimentación (Lu et al., 2026), agentes de aprendizaje por refuerzo que verifican la configuración de reglas (Sepczuk y Sosnowski, 2026), la automatización de varios escáneres (Abdulghaffar et al., 2023) y marcos de <i>fuzzing</i> (Dharmaadi et al., 2025), así como registros de servidores y de firewalls (Benova y Hudec, 2023, 2024; Komadina et al., 2024; Lucz y Forstner, 2025) y su centralización en un SIEM (Tuyishime et al., 2023). En la línea más cercana a este trabajo, Reyes Narváez et al. (2025) propusieron un marco para medir los falsos positivos de CRS según el nivel de paranoia, los mismos autores automatizaron la generación de excepciones a partir de los registros (Reyes Narváez et al., 2026) y Curipallo Martínez et al. (2025) compararon el desempeño de Coraza con CRS detrás de dos proxies inversos.</p>
+
+<p>En la literatura revisada, la detección, los falsos positivos, la conmutación del proxy y el costo de rendimiento se estudian por separado. No se encontró una evaluación que mida las tres dimensiones sobre una misma arquitectura redundante, con una línea base sin WAF y con los resultados acompañados de su incertidumbre. Este trabajo aborda esa brecha con un diseño experimental reproducible y responde a tres preguntas de investigación:</p>
+<ul class="lista">
+  <li><b>P1.</b> ¿Qué proporción de ataques web bloquea ModSecurity con CRS en PL1 y con qué tasa de falsos positivos?</li>
+  <li><b>P2.</b> ¿Cuánto tarda un par de proxies con VRRP en restablecer el servicio protegido tras la falla del nodo principal y cuántas solicitudes se pierden?</li>
+  <li><b>P3.</b> ¿Cuánto reduce la inspección el rendimiento y cuánto aumenta la latencia frente al mismo proxy sin WAF?</li>
+</ul>
+<p class="sin">El aporte es una medición integrada de las tres dimensiones, con criterios de aceptación fijados antes de medir, y la publicación de los datos crudos, el corpus y el script para que el experimento pueda repetirse.</p>
+
+<h2>2. Materiales y métodos</h2>
+
+<h3>2.1. Diseño del estudio</h3>
+<p>Se realizó un estudio experimental de laboratorio con una variable independiente nominal, la configuración del proxy inverso, en tres niveles: E0, proxy sin WAF (línea base); E1, proxy con WAF en modo de bloqueo; y E2, dos proxies con WAF y conmutación por VRRP. Las variables dependientes fueron nueve indicadores agrupados en seguridad, alta disponibilidad y rendimiento (Tabla 2). Los umbrales de aceptación se fijaron antes de ejecutar las pruebas y no se modificaron después.</p>
+
+<h3>2.2. Entorno experimental</h3>
+<p>El laboratorio se montó en un único equipo físico (Intel Core i5-9400F de 6 núcleos, 16 GB de RAM y SSD NVMe) con Windows y Oracle VirtualBox 7.2.6 (Oracle, s. f.). Tres máquinas virtuales con Debian 12 compartieron una red solo-anfitrión 192.168.56.0/24 (Figura 1). VM 1 y VM 2 ejecutaron Nginx 1.22.1 (NGINX, s. f.), libModSecurity 3.0.9 (OWASP ModSecurity Project, 2023), el conector ModSecurity-nginx 1.0.3 (OWASP ModSecurity Project, 2022), OWASP CRS 3.3.4 (OWASP CRS Project, 2022) y Keepalived 2.2.7 (Keepalived, 2022). VM 3 alojó la aplicación de prueba como dos instancias de Nginx en los puertos 8001 y 8002, entre las que los proxies repartían las solicitudes. El anfitrión actuó a la vez como cliente de pruebas, con Python 3.11 y el generador de carga <code>hey</code>. La Tabla 1 resume los recursos.</p>
+
+<figure>
+<svg viewBox="0 0 340 196" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="8">
+  <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#333"/></marker></defs>
+  <rect x="2" y="78" width="58" height="40" rx="3" fill="#f2f2f2" stroke="#333" stroke-width=".7"/>
+  <text x="31" y="94" text-anchor="middle" font-weight="700">Cliente</text>
+  <text x="31" y="104" text-anchor="middle" font-size="6.6">Windows, hey,</text>
+  <text x="31" y="112" text-anchor="middle" font-size="6.6">waf_bench.py</text>
+  <rect x="78" y="80" width="58" height="36" rx="18" fill="#fbe5d6" stroke="#c55a11" stroke-width=".8"/>
+  <text x="107" y="96" text-anchor="middle" font-weight="700">VIP</text>
+  <text x="107" y="106" text-anchor="middle" font-size="6.6">192.168.56.100</text>
+  <rect x="158" y="14" width="92" height="58" rx="3" fill="#dbe5f1" stroke="#1f4e79" stroke-width=".9"/>
+  <text x="204" y="28" text-anchor="middle" font-weight="700">VM 1 · principal</text>
+  <text x="204" y="39" text-anchor="middle" font-size="6.6">Nginx + ModSecurity + CRS</text>
+  <text x="204" y="48" text-anchor="middle" font-size="6.6">:80 E1 (WAF) · :8080 E0</text>
+  <text x="204" y="57" text-anchor="middle" font-size="6.6">Keepalived, prioridad 150</text>
+  <text x="204" y="66" text-anchor="middle" font-size="6.6">.11 · 2 vCPU · 1,5 GB</text>
+  <rect x="158" y="124" width="92" height="58" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width=".9" stroke-dasharray="3 2"/>
+  <text x="204" y="138" text-anchor="middle" font-weight="700">VM 2 · respaldo</text>
+  <text x="204" y="149" text-anchor="middle" font-size="6.6">Nginx + ModSecurity + CRS</text>
+  <text x="204" y="158" text-anchor="middle" font-size="6.6">:80 E1 (WAF) · :8080 E0</text>
+  <text x="204" y="167" text-anchor="middle" font-size="6.6">Keepalived, prioridad 100</text>
+  <text x="204" y="176" text-anchor="middle" font-size="6.6">.12 · 1 vCPU · 1,5 GB</text>
+  <rect x="272" y="70" width="66" height="56" rx="3" fill="#f2f2f2" stroke="#333" stroke-width=".7"/>
+  <text x="305" y="84" text-anchor="middle" font-weight="700">VM 3 · backend</text>
+  <text x="305" y="96" text-anchor="middle" font-size="6.6">Nginx :8001 (b1)</text>
+  <text x="305" y="105" text-anchor="middle" font-size="6.6">Nginx :8002 (b2)</text>
+  <text x="305" y="118" text-anchor="middle" font-size="6.6">.13 · 1 vCPU · 1 GB</text>
+  <path d="M60 98H76" stroke="#333" stroke-width=".8" marker-end="url(#f)"/>
+  <path d="M136 92Q148 92 148 70T156 43" fill="none" stroke="#333" stroke-width=".8" marker-end="url(#f)"/>
+  <path d="M136 104Q148 104 148 126T156 153" fill="none" stroke="#333" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
+  <path d="M250 43Q262 43 262 70T270 92" fill="none" stroke="#333" stroke-width=".8" marker-end="url(#f)"/>
+  <path d="M250 153Q262 153 262 126T270 104" fill="none" stroke="#333" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
+  <path d="M204 72V124" stroke="#c55a11" stroke-width="1" stroke-dasharray="1.5 2"/>
+  <text x="208" y="96" font-size="6.6" fill="#c55a11">VRRP unicast</text>
+  <text x="208" y="104" font-size="6.6" fill="#c55a11">advert_int 1 s</text>
+</svg>
+<figcaption><b>Figura 1.</b> Arquitectura experimental. El proxy que posee la IP virtual (VIP) atiende el tráfico; la línea discontinua indica la ruta que toma el nodo de respaldo tras la conmutación. Cada proxy publica E1 (con WAF) en el puerto 80 y E0 (sin WAF) en el 8080, con el mismo backend.</figcaption>
+</figure>
+
+<div class="tabla">
+<p class="cap"><b>Tabla 1.</b> Recursos de las máquinas virtuales.</p>
+<table>
+<thead><tr><th>Nodo</th><th class="n">vCPU</th><th class="n">RAM (GB)</th><th>Función</th></tr></thead>
+<tbody>
+<tr><td>VM 1</td><td class="n">2</td><td class="n">1,5</td><td>Proxy principal con WAF (MASTER)</td></tr>
+<tr><td>VM 2</td><td class="n">1</td><td class="n">1,5</td><td>Proxy de respaldo con WAF (BACKUP)</td></tr>
+<tr><td>VM 3</td><td class="n">1</td><td class="n">1</td><td>Dos instancias de la aplicación</td></tr>
+<tr><td>Anfitrión</td><td class="n">2*</td><td class="n">—</td><td>Cliente y generador de carga</td></tr>
+</tbody>
+</table>
+<p class="nota">* Núcleos físicos que quedan libres; cada VM tiene un disco virtual de 10 GB.</p>
+</div>
+
+<h3>2.3. Configuración del WAF y de la conmutación</h3>
+<p>ModSecurity funcionó con <code>SecRuleEngine On</code> y CRS en PL1, con el mismo conjunto de reglas en ambos proxies. Como el laboratorio se accede por IP, la regla 920350 (cabecera <i>Host</i> numérica) se activaba en todas las solicitudes y se excluyó con <code>SecRuleRemoveById</code> antes de la toma de datos, siguiendo la recomendación de ajustar exclusiones según los falsos positivos observados (OWASP CRS Project, s. f.). Cada proxy expuso un segundo bloque <code>server</code> en el puerto 8080 con <code>modsecurity off</code> y el mismo <code>proxy_pass</code>, de modo que E0 y E1 compartían VIP, ruta y backend y solo diferían en la inspección. La cabecera <code>X-Served-By</code> identificaba el proxy que respondía y <code>X-Backend</code>, la instancia de la aplicación. El registro de auditoría se configuró como <code>RelevantOnly</code>.</p>
+<p>Keepalived gestionó la VIP mediante VRRP unicast con prioridades 150 y 100, <code>advert_int 1</code> y <code>preempt</code>. El script de salud comprobaba cada segundo la presencia del proceso de Nginx (<code>pgrep -x nginx</code>), con dos fallos para declarar la caída y dos comprobaciones correctas para la recuperación.</p>
+
+<h3>2.4. Corpus de evaluación</h3>
+<p>El corpus de seguridad contuvo 773 solicitudes GET al recurso <code>/search</code>: 473 ataques tomados de las listas <i>Fuzzing</i> de SecLists (129 de inyección SQL, 89 de XSS, 127 de recorrido de directorios y 128 de inyección de comandos) y 300 solicitudes legítimas, con caracteres acentuados cuando correspondía. Doce ataques y cinco solicitudes legítimas construidos a mano se usaron además como casos de regresión y están incluidos en esos totales. Cada solicitud llevaba un identificador, su clase y el parámetro empleado (<code>q</code> o <code>file</code>). El conjunto HTTP CSIC 2010 se utilizó como referencia para estructurar las clases, sin incorporar sus solicitudes (Spangler, 2019; Torrano-Giménez et al., 2010). Los datos son sintéticos y todos los ataques se dirigieron exclusivamente al laboratorio aislado.</p>
+
+<h3>2.5. Procedimientos de medición</h3>
+<p>Las tres pruebas se automatizaron con <code>waf_bench.py</code>, que guarda cada observación en archivos CSV y los parámetros, versiones y semilla de aleatorización en <code>meta.json</code>. Durante las pruebas de seguridad y de rendimiento la VIP permaneció en VM 1, sin fallas ni cambios de configuración.</p>
+<p><i>Seguridad.</i> Cada solicitud del corpus se envió a E0 y a E1 con un tiempo límite de 10 s. Si E0 no devolvía 200, el caso se marcaba como no válido. En E1, un ataque con respuesta 403 se clasificó como verdadero positivo (VP) y uno con otro código como falso negativo (FN); una solicitud legítima con 403 fue un falso positivo (FP) y con 200, un verdadero negativo (VN). Los 403 se contrastaron con el registro de auditoría de VM 1, leído por SSH, para atribuirlos al WAF y registrar las reglas activadas.</p>
+<p><i>Alta disponibilidad.</i> Se realizaron 60 ensayos en orden aleatorio: 30 con apagado abrupto de VM 1 (M1, <code>controlvm poweroff</code>) y 30 con desconexión de su interfaz de red (M2, <code>setlinkstate2 off</code>). En cada ensayo un monitor consultaba la VIP cada 100 ms, sin esperar a la respuesta anterior y con 1 s de tiempo límite, durante una ventana de 60 s: 20 s antes del corte y 40 s después. Tras la ventana se restauraba VM 1 y se medía el retorno de la VIP (<i>failback</i>). El ensayo se consideraba restablecido si VM 1 volvía a atender en menos de 180 s.</p>
+<p><i>Rendimiento.</i> Se compararon E0 y E1 con <code>hey</code> a 10, 25 y 50 conexiones concurrentes (C1, C2 y C3), con 20 repeticiones de 20 s por carga y escenario (120 ejecuciones en orden aleatorio), 10 s de calentamiento no registrado y 10 s de pausa entre ejecuciones, solo con tráfico legítimo. Se fijó el tipo de contenido <code>application/x-www-form-urlencoded</code> porque el que <code>hey</code> envía por defecto (<code>text/html</code>) lo bloquea la regla 920420 del CRS; una primera corrida que no lo fijaba se descartó por completo.</p>
+
+<h3>2.6. Indicadores y análisis estadístico</h3>
+<p>La Tabla 2 define los indicadores. La tasa de detección (TPR), la de falsos positivos (FPR) y la de evasión (FNR) se calcularon como</p>
+<p class="ec">TPR = VP / (VP + FN); &nbsp; FPR = FP / (FP + VN); &nbsp; FNR = 1 − TPR.</p>
+<p class="sin">El tiempo de conmutación se midió desde la primera sonda fallida hasta la primera respuesta 200 posterior al último fallo, confirmando con <code>X-Served-By</code> que respondía VM 2; su resolución es de ±100 ms. La tasa de pérdida de solicitudes (RLR) es el porcentaje de sondas sin respuesta en la ventana de 60 s. La sobrecarga del WAF se expresó como</p>
+<p class="ec">S<sub>RPS</sub> = (RPS<sub>E0</sub> − RPS<sub>E1</sub>) / RPS<sub>E0</sub>; &nbsp; S<sub>lat</sub> = (L<sub>E1</sub> − L<sub>E0</sub>) / L<sub>E0</sub>.</p>
+<p class="sin">Las proporciones se acompañan de intervalos de Wilson al 95 % y las medias, de intervalos <i>t</i> de Student. Las diferencias de rendimiento entre E0 y E1 se contrastaron con la prueba <i>t</i> de Welch y los tiempos de conmutación entre M1 y M2, con la prueba de Mann-Whitney, por su asimetría, y la de Levene para la dispersión (α = 0,05). Los valores atípicos se identificaron con el criterio de 1,5 veces el rango intercuartílico; se señalan, pero no se eliminan. El análisis se hizo con pandas y SciPy, y el script que reproduce las cifras y las figuras se publica con los datos.</p>
+
+<div class="tabla ancho">
+<p class="cap"><b>Tabla 2.</b> Indicadores y criterios de aceptación fijados antes de medir.</p>
+<table>
+<thead><tr><th>Dimensión</th><th>Indicador</th><th>Excelente</th><th>Aceptable</th><th>Experimento</th></tr></thead>
+<tbody>
+<tr><td>Seguridad</td><td>Tasa de detección, TPR (y de evasión, FNR = 1 − TPR)</td><td>≥ 95 %</td><td>≥ 90 %</td><td>773 solicitudes a E0 y E1</td></tr>
+<tr><td></td><td>Tasa de falsos positivos, FPR</td><td>≤ 1 %</td><td>≤ 5 %</td><td></td></tr>
+<tr><td>Alta disponibilidad</td><td>Tiempo medio de conmutación (failover)</td><td>≤ 3 s</td><td>≤ 5 s</td><td>60 fallas de VM 1 (M1 y M2)</td></tr>
+<tr><td></td><td>Pérdida de solicitudes en la ventana de 60 s, RLR</td><td>≤ 6 %</td><td>≤ 10 %</td><td></td></tr>
+<tr><td></td><td>Ensayos restablecidos y tiempo de retorno (failback)</td><td>100 %</td><td>≥ 90 %</td><td></td></tr>
+<tr><td>Rendimiento</td><td>Sobrecarga de solicitudes por segundo, S<sub>RPS</sub></td><td>≤ 15 %</td><td>≤ 30 %</td><td>120 ejecuciones de 20 s</td></tr>
+<tr><td></td><td>Sobrecarga de latencia media, S<sub>lat</sub></td><td>≤ 20 %</td><td>≤ 40 %</td><td></td></tr>
+<tr><td></td><td>Errores (sin respuesta o códigos distintos de 2xx)</td><td>0 %</td><td>≤ 0,5 %</td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.7. Consideraciones de seguridad del laboratorio</h3>
+<p>Los ataques se ejecutaron solo contra el laboratorio, en una red sin salida a Internet salvo durante la instalación de paquetes. La administración se hizo con cuentas individuales y claves SSH, conforme a las pautas de autenticación de NIST SP 800-63B-4 (Temoshok et al., 2025). Los riesgos del montaje se analizaron siguiendo ISO/IEC 27005 (International Organization for Standardization e International Electrotechnical Commission, 2022) y se asociaron a los resultados del NIST CSF 2.0 (National Institute of Standards and Technology, 2024); la respuesta ante incidentes durante las sesiones siguió el perfil de NIST SP 800-61r3 (Nelson et al., 2025). Las configuraciones se publican sin secretos.</p>
+
+<h2>3. Resultados</h2>
+
+<p>Las tres pruebas se ejecutaron el 29 de noviembre de 2026. Se obtuvieron 773 observaciones válidas de seguridad (ningún caso no válido), 60 de 60 ensayos de conmutación y 118 de 120 ejecuciones de rendimiento; las ejecuciones 42 y 103 (E0, C3) se invalidaron por un salto del reloj del anfitrión.</p>
+
+<h3>3.1. Detección de ataques y falsos positivos</h3>
+<p>Los 773 casos alcanzaron el backend en E0. En E1 el WAF bloqueó 375 de los 473 ataques, TPR = 79,28 % (IC 95 %: 75,40–82,69 %), y una de las 300 solicitudes legítimas, FPR = 0,33 % (IC 95 %: 0,06–1,86 %). La matriz de confusión (VP = 375, FN = 98, VN = 299, FP = 1) corresponde a una precisión de 99,73 %, una exactitud de 87,19 % y un F1 de 88,34 %. Los 17 casos de regresión se clasificaron correctamente. La detección varió con fuerza según la clase de ataque (Tabla 3, Figura 2): fue total o casi total en inyección de comandos y XSS, y baja en inyección SQL, donde el intervalo de confianza no supera el 58,1 %.</p>
+
+<div class="tabla">
+<p class="cap"><b>Tabla 3.</b> Resultados de detección por clase de solicitud en E1.</p>
+<table>
+<thead><tr><th>Clase</th><th class="n">n</th><th class="n">403</th><th class="n">Tasa (%)</th><th class="n">IC 95 % (%)</th></tr></thead>
+<tbody>
+<tr><td>Inyección de comandos</td><td class="n">128</td><td class="n">128</td><td class="n">100,00</td><td class="n">97,09–100,00</td></tr>
+<tr><td>XSS</td><td class="n">89</td><td class="n">88</td><td class="n">98,88</td><td class="n">93,91–99,80</td></tr>
+<tr><td>Recorrido de directorios</td><td class="n">127</td><td class="n">95</td><td class="n">74,80</td><td class="n">66,60–81,55</td></tr>
+<tr><td>Inyección SQL</td><td class="n">129</td><td class="n">64</td><td class="n">49,61</td><td class="n">41,12–58,13</td></tr>
+<tr class="sub"><td>Ataques (TPR)</td><td class="n">473</td><td class="n">375</td><td class="n">79,28</td><td class="n">75,40–82,69</td></tr>
+<tr><td>Legítimas (FPR)</td><td class="n">300</td><td class="n">1</td><td class="n">0,33</td><td class="n">0,06–1,86</td></tr>
+</tbody>
+</table>
+<p class="nota">Intervalos de Wilson. Todas las solicitudes no bloqueadas recibieron HTTP 200.</p>
+</div>
+
+<figure>
+<img src="figuras/fig2_deteccion.png" alt="Tasa de detección por clase de ataque con intervalos de confianza">
+<figcaption><b>Figura 2.</b> Tasa de verdaderos positivos por clase de ataque con su IC 95 % (Wilson). La línea discontinua marca el umbral aceptable de 90 %.</figcaption>
+</figure>
+
+<p>Se activaron 41 reglas distintas del CRS. Sin contar la regla de decisión por puntuación de anomalía 949110 (376 activaciones), las más frecuentes fueron 932130 (ejecución remota de comandos, 127), 941100 (XSS mediante libinjection, 87), 930120 (acceso a archivos del sistema, 87), 941160 (XSS por etiquetas HTML, 83) y 930110 (recorrido de directorios, 75). El único falso positivo fue la búsqueda legítima «exec summary template», bloqueada por las reglas de ejecución de comandos a causa de la palabra <i>exec</i>.</p>
+<p>Los 98 ataques no bloqueados fueron 65 de inyección SQL, 32 de recorrido de directorios y uno de XSS. Entre los primeros hay tautologías sin comilla de cierre (<code>or 1=1</code>, <code>or 2 between 1 and 3</code>), ofuscación con comentarios (<code>uni/**/on sel/**/ect</code>) y palabras clave sueltas sin estructura de ataque (<code>replace</code>, <code>like</code>, <code>update</code>). Entre los segundos predominan rutas absolutas sin secuencias <code>../</code> (<code>/etc/netconfig</code>) y cadenas en base64 o con codificaciones incompletas (<code>..2f..2fetc2fpasswd</code>).</p>
+
+<h3>3.2. Conmutación ante fallas</h3>
+<p>VM 2 asumió la VIP y el servicio se restableció en los 60 ensayos (100 %; IC 95 %: 93,98–100 %). El tiempo medio de conmutación fue 3448 ms (IC 95 %: 2565–4332 ms), con una mediana de 3000 ms, y la pérdida media de solicitudes en la ventana fue de 4,94 % (Tabla 4). Ninguna respuesta de error HTTP acompañó a las sondas perdidas: todas fueron conexiones sin respuesta.</p>
+
+<div class="tabla">
+<p class="cap"><b>Tabla 4.</b> Resultados de conmutación por método de falla.</p>
+<table>
+<thead><tr><th>Método</th><th class="n">n</th><th class="n">Media (ms)</th><th class="n">IC 95 % (ms)</th><th class="n">Mediana (ms)</th><th class="n">RLR (%)</th><th class="n">Failback (ms)</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td class="n">30</td><td class="n">3916</td><td class="n">2116–5717</td><td class="n">3001</td><td class="n">5,00</td><td class="n">37</td></tr>
+<tr><td>M2</td><td class="n">30</td><td class="n">2980</td><td class="n">2867–3093</td><td class="n">2900</td><td class="n">4,90</td><td class="n">327</td></tr>
+<tr class="sub"><td>Total</td><td class="n">60</td><td class="n">3448</td><td class="n">2565–4332</td><td class="n">3000</td><td class="n">4,94</td><td class="n">182</td></tr>
+</tbody>
+</table>
+<p class="nota">M1: apagado abrupto de VM 1; M2: desconexión de su interfaz de red. IC <i>t</i> de Student. Resolución de la medición: ±100 ms. Ensayos restablecidos: 100 % en ambos métodos.</p>
+</div>
+
+<p>Las medianas de M1 y M2 no difirieron significativamente (Mann-Whitney, <i>p</i> = 0,24), ni tampoco su dispersión (Levene, <i>p</i> = 0,33). La amplitud del intervalo de M1 se debe a un solo ensayo, el 9, con 29 400 ms, único valor atípico según el criterio intercuartílico (Figura 3). Su registro muestra una interrupción continua de unos 3,3 s tras el corte y una sonda aislada sin respuesta 26 s después; como la definición toma la primera respuesta posterior al último fallo, esa sonda prolongó la medición. Con el ensayo 9 acotado a 3,3 s, la media global sería de unos 3013 ms. La Figura 4 muestra un ensayo típico: VM 1 deja de responder en el instante del corte y VM 2 atiende de forma estable a los 3,0 s.</p>
+
+<figure>
+<img src="figuras/fig3_failover.png" alt="Distribución del tiempo de conmutación por método de falla">
+<figcaption><b>Figura 3.</b> Tiempo de conmutación por método de falla (escala logarítmica). Cada punto es un ensayo; las líneas marcan los umbrales excelente (3 s) y aceptable (5 s). El punto aislado de M1 es el ensayo 9.</figcaption>
+</figure>
+
+<figure class="ancho">
+<img src="figuras/fig4_ensayo.png" alt="Línea de tiempo de un ensayo de conmutación">
+<figcaption><b>Figura 4.</b> Respuestas del monitor durante el ensayo 6 (M2), cuyo tiempo de conmutación coincide con la mediana global. Cada marca es una sonda a la VIP, clasificada según el nodo que respondió.</figcaption>
+</figure>
+
+<h3>3.3. Rendimiento</h3>
+<p>No hubo errores ni respuestas distintas de 2xx en ninguna ejecución. Sin WAF, el rendimiento creció con la concurrencia desde 984 hasta 1918 solicitudes por segundo (RPS); con WAF se mantuvo entre 550 y 617 RPS en las tres cargas y el aumento de concurrencia se tradujo solo en mayor latencia (Tabla 5, Figura 5). La sobrecarga de RPS fue de 44,1 %, 59,2 % y 67,9 % (media de 57,1 %) y la de latencia media, de 78,8 %, 86,4 % y 153,0 % (media de 106,1 %); todas las diferencias de RPS entre E0 y E1 fueron significativas (Welch, <i>p</i> &lt; 0,001). E0 mostró una variabilidad alta entre repeticiones (coeficiente de variación del RPS de 24,5 %, 51,1 % y 34,9 %), mientras que E1 fue estable con 25 y 50 conexiones (10,6 % y 5,5 %).</p>
+
+<div class="tabla ancho">
+<p class="cap"><b>Tabla 5.</b> Rendimiento por carga sin WAF (E0) y con WAF (E1).</p>
+<table>
+<thead><tr><th>Carga</th><th class="n">RPS E0</th><th class="n">RPS E1</th><th class="n">S<sub>RPS</sub> (%)</th><th class="n">Latencia media E0 → E1 (ms)</th><th class="n">S<sub>lat</sub> (%)</th><th class="n">p95 E0 → E1 (ms)</th><th class="n">CV RPS E0 / E1 (%)</th></tr></thead>
+<tbody>
+<tr><td>C1 (10 conexiones)</td><td class="n">984,3</td><td class="n">549,8</td><td class="n">44,1</td><td class="n">10,8 → 19,4</td><td class="n">78,8</td><td class="n">24,8 → 45,1</td><td class="n">24,5 / 22,0</td></tr>
+<tr><td>C2 (25 conexiones)</td><td class="n">1482,3</td><td class="n">604,4</td><td class="n">59,2</td><td class="n">22,5 → 41,9</td><td class="n">86,4</td><td class="n">45,5 → 108,7</td><td class="n">51,1 / 10,6</td></tr>
+<tr><td>C3 (50 conexiones)</td><td class="n">1917,8</td><td class="n">616,6</td><td class="n">67,9</td><td class="n">32,1 → 81,2</td><td class="n">153,0</td><td class="n">74,3 → 194,3</td><td class="n">34,9 / 5,5</td></tr>
+<tr class="sub"><td>Media</td><td class="n"></td><td class="n"></td><td class="n">57,1</td><td class="n"></td><td class="n">106,1</td><td class="n"></td><td class="n"></td></tr>
+</tbody>
+</table>
+<p class="nota">Medias de 20 repeticiones de 20 s (18 en E0-C3). CV: coeficiente de variación. Errores: 0 % en todas las cargas.</p>
+</div>
+
+<figure class="ancho">
+<img src="figuras/fig5_rendimiento.png" alt="Solicitudes por segundo y latencia media por carga, con y sin WAF">
+<figcaption><b>Figura 5.</b> (a) Solicitudes por segundo y (b) latencia media según la concurrencia, sin WAF (E0) y con WAF (E1). Las barras indican el IC 95 % de la media de las repeticiones.</figcaption>
+</figure>
+
+<p>Frente a los criterios de la Tabla 2, la FPR, la RLR, los ensayos restablecidos y la tasa de errores alcanzaron el nivel excelente; el tiempo de conmutación, el aceptable; y la TPR y las dos sobrecargas quedaron fuera de los umbrales.</p>
+
+<h2>4. Discusión</h2>
+
+<h3>4.1. Detección</h3>
+<p>Respecto a P1, ModSecurity con CRS en PL1 fue muy preciso: de cada 300 solicitudes legítimas bloqueó una, y con una precisión de 99,7 % casi todo bloqueo correspondió a un ataque. Su sensibilidad, en cambio, dependió de la clase. La inyección de comandos y el XSS tienen marcadores léxicos estables (nombres de órdenes, etiquetas y manejadores de eventos) que las reglas 932xxx y 941xxx capturan casi sin excepción. La inyección SQL y el recorrido de directorios concentraron el 99 % de los fallos. Una parte de esos fallos se explica por el corpus: SecLists incluye palabras clave aisladas, rutas absolutas sin secuencias de escape y cadenas codificadas que solo serían peligrosas si la aplicación las interpretara de cierta forma. Otra parte son evasiones reales a PL1, como las tautologías sin comilla y la ofuscación con comentarios. El resultado oficial se conservó sin depurar el corpus, porque filtrarlo después de medir habría sesgado la tasa al alza.</p>
+<p>El patrón coincide con lo descrito para detectores basados en firmas, que reconocen bien los patrones conocidos pero no sus variantes (Díaz-Verdejo et al., 2022; Kakisim, 2024), y con los trabajos de evasión, que explotan justamente esos huecos en la inyección SQL (Guan et al., 2023; Hemmati y Hadavi, 2022; Qu et al., 2024; Yusuf et al., 2026; Zhang et al., 2026). La FPR obtenida es coherente con el carácter conservador de PL1 que reportan Reyes Narváez et al. (2025): subir a PL2 debería detectar más variantes a costa de más falsos positivos y de un mayor esfuerzo de ajuste de excepciones, que puede automatizarse a partir de los registros (Reyes Narváez et al., 2026). El falso positivo observado, una palabra común que coincide con una orden del sistema, ilustra el tipo de excepción puntual que ese ajuste requiere. Las alternativas con aprendizaje automático reportan tasas superiores, pero sobre conjuntos de datos distintos (Dawadi et al., 2023; Shaheed y Kurdy, 2022), por lo que la comparación directa exigiría evaluarlas con este mismo corpus.</p>
+
+<h3>4.2. Conmutación</h3>
+<p>Respecto a P2, la redundancia cumplió su función: el servicio protegido continuó en el 100 % de las fallas y VM 2 atendió con el WAF activo. El tiempo típico de unos 3 s es coherente con la configuración, ya que un intervalo de anuncio de 1 s y la espera hasta declarar perdido al nodo principal suman aproximadamente ese valor; reducir <code>advert_int</code> es la vía directa para alcanzar el nivel excelente, a costa de más tráfico de control y mayor riesgo de conmutaciones espurias. La ausencia de diferencias significativas entre M1 y M2 indica que, para VRRP, apagar la máquina o aislar su red son fallas equivalentes: en ambos casos el respaldo deja de recibir anuncios. La pérdida de 4,94 % en una ventana de 60 s equivale a unos 3 s sin servicio, lo que confirma que la VIP no conserva las conexiones abiertas.</p>
+<p>El ensayo 9 reveló una limitación de la definición del indicador: una sola sonda perdida mucho después del corte alarga la interrupción medida. Exigir varios fallos consecutivos para delimitar el corte haría el indicador más robusto. Más importante es que el control de salud solo verifica la presencia del proceso. El caso de Godinho et al. (2023), un proxy activo que no prestaba servicio, no sería detectado por esta configuración; una comprobación funcional por HTTP es la mejora prioritaria, en línea con las arquitecturas de alta disponibilidad que vigilan la respuesta del servicio (Prinafsika et al., 2025).</p>
+
+<h3>4.3. Rendimiento</h3>
+<p>Respecto a P3, la inspección tuvo un costo alto: el throughput cayó entre 44 % y 68 % y la latencia media se duplicó en promedio. La saturación de E1 en torno a 600 RPS, independiente de la carga, indica que el límite está en la evaluación de cada solicitud contra el CRS en un proxy de 2 vCPU y no en el backend, que con E0 llegó a 1900 RPS. Este resultado es consistente con el peso que la configuración del servidor y los componentes desplegados tienen sobre el consumo de recursos (de Oliveira et al., 2025; Wang y Kai, 2021) y con las diferencias de desempeño entre combinaciones de WAF y proxy observadas por Curipallo Martínez et al. (2025). Sin embargo, el generador de carga y las tres máquinas virtuales compartieron el mismo equipo físico, lo que explica la alta variabilidad de E0 y probablemente infla la diferencia relativa; las cifras no deben extrapolarse a un servidor dedicado.</p>
+
+<h3>4.4. Limitaciones</h3>
+<p>Los resultados se limitan a solicitudes GET con parámetros en la URL, a PL1 y a un corpus con una parte de entradas sin capacidad de ataque por sí solas; no se evaluaron cuerpos POST, cabeceras ni cookies. Las pruebas se hicieron por HTTP, por lo que la sobrecarga no incluye el costo de TLS. La redundancia cubre solo la capa de proxy: las dos instancias de la aplicación comparten VM 3 y todo el laboratorio comparte el anfitrión, que es un punto único de falla. No se ensayó la falla de Nginx con el sistema operativo activo, ni la limitación de tasa, ni la restauración desde copias. El porcentaje de ensayos restablecidos no equivale a una disponibilidad anual.</p>
+
+<h3>4.5. Trabajo futuro</h3>
+<p>Se propone repetir la prueba de seguridad en PL2 con el mismo corpus para cuantificar el intercambio entre detección y falsos positivos; incorporar vectores POST, cabeceras y cookies, y variantes generadas de forma adversarial (Lu et al., 2026; Sepczuk y Sosnowski, 2026); sustituir el control de salud por una comprobación HTTP y ensayar la falla de Nginx; y ejecutar el generador de carga en un equipo separado, con más vCPU en los proxies, para aislar el costo del WAF del de la plataforma.</p>
+
+<h2>5. Conclusiones</h2>
+<p>Se evaluó de forma integrada un WAF de código abierto, ModSecurity 3 con OWASP CRS 3.3.4 en PL1, desplegado en dos proxies Nginx redundantes con VRRP. El WAF bloqueó el 79,3 % de 473 ataques con solo 0,33 % de falsos positivos; su eficacia fue completa frente a la inyección de comandos y el XSS, pero insuficiente frente a la inyección SQL (49,6 %) y el recorrido de directorios (74,8 %). La redundancia restableció el servicio protegido en las 60 fallas inducidas, con una conmutación típica de 3 s y una pérdida de 4,94 % de las solicitudes en la ventana observada. La inspección fue el cuello de botella: limitó el rendimiento a unas 600 RPS y duplicó la latencia frente al mismo proxy sin WAF. En conjunto, la arquitectura asegura la continuidad de la protección, pero su capacidad de detección y su rendimiento requieren ajustar el nivel de paranoia y dimensionar los proxies según la carga esperada.</p>
+
+<div class="declaraciones">
+<h2>Declaraciones</h2>
+<p><b>Contribución de los autores.</b> Todos los autores participaron en la conceptualización, la implementación del laboratorio, la ejecución de las pruebas, el análisis de los datos y la redacción, y aprobaron la versión final del manuscrito.</p>
+<p><b>Financiamiento.</b> Esta investigación no recibió financiamiento externo.</p>
+<p><b>Disponibilidad de los datos.</b> Los datos crudos de las tres pruebas, el corpus, el script <code>waf_bench.py</code> y el script que genera las figuras y las cifras de este artículo están disponibles en https://github.com/SEGURIDAD-DE-TI/nginx-modsecurity-ha-waf.</p>
+<p><b>Agradecimientos.</b> Al Dr. Renzo Alberto Taco Coayla, docente del curso de Seguridad de Tecnologías de Información, por sus observaciones durante el desarrollo del trabajo.</p>
+<p><b>Conflicto de intereses.</b> Los autores declaran no tener conflictos de intereses.</p>
+</div>
+
+<h2>Referencias</h2>
+<ol class="refs">
+<li>Abdou Vadhil, F., Lemine Salihi, M., y Farouk Nanne, M. (2024). Machine learning-based intrusion detection system for detecting web attacks. <em>IAES International Journal of Artificial Intelligence (IJ-AI), 13</em>(1), 711–721. <a href="https://doi.org/10.11591/ijai.v13.i1.pp711-721">https://doi.org/10.11591/ijai.v13.i1.pp711-721</a></li>
+<li>Abdulghaffar, K., Elmrabit, N., y Yousefi, M. (2023). Enhancing web application security through automated penetration testing with multiple vulnerability scanners. <em>Computers, 12</em>(11), Artículo 235. <a href="https://doi.org/10.3390/computers12110235">https://doi.org/10.3390/computers12110235</a></li>
+<li>Alghawazi, M., Alghazzawi, D., y Alarifi, S. (2023). Deep learning architecture for detecting SQL injection attacks based on RNN autoencoder model. <em>Mathematics, 11</em>(15), Artículo 3286. <a href="https://doi.org/10.3390/math11153286">https://doi.org/10.3390/math11153286</a></li>
+<li>Alhamyani, R., y Alshammari, M. (2024). Machine learning-driven detection of cross-site scripting attacks. <em>Information, 15</em>(7), Artículo 420. <a href="https://doi.org/10.3390/info15070420">https://doi.org/10.3390/info15070420</a></li>
+<li>Alotaibi, F. M., y Vassilakis, V. G. (2023). Toward an SDN-based web application firewall: Defending against SQL injection attacks. <em>Future Internet, 15</em>(5), Artículo 170. <a href="https://doi.org/10.3390/fi15050170">https://doi.org/10.3390/fi15050170</a></li>
+<li>Alsaedi, M., Ghaleb, F., Saeed, F., Ahmad, J., y Alasli, M. (2022). Cyber threat intelligence-based malicious URL detection model using ensemble learning. <em>Sensors, 22</em>(9), Artículo 3373. <a href="https://doi.org/10.3390/s22093373">https://doi.org/10.3390/s22093373</a></li>
+<li>Alsaffar, M., Aljaloud, S., Mohammed, B. A., Al-Mekhlafi, Z. G., Almurayziq, T. S., Alshammari, G., y Alshammari, A. (2022). Detection of web cross-site scripting (XSS) attacks. <em>Electronics, 11</em>(14), Artículo 2212. <a href="https://doi.org/10.3390/electronics11142212">https://doi.org/10.3390/electronics11142212</a></li>
+<li>Benova, L., y Hudec, L. (2023). Web server load prediction and anomaly detection from hypertext transfer protocol logs. <em>International Journal of Electrical and Computer Engineering (IJECE), 13</em>(5), 5165–5178. <a href="https://doi.org/10.11591/ijece.v13i5.pp5165-5178">https://doi.org/10.11591/ijece.v13i5.pp5165-5178</a></li>
+<li>Benova, L., y Hudec, L. (2024). Comprehensive analysis and evaluation of anomalous user activity in web server logs. <em>Sensors, 24</em>(3), Artículo 746. <a href="https://doi.org/10.3390/s24030746">https://doi.org/10.3390/s24030746</a></li>
+<li>Cárdenas Rosero, G. E., Guevara Vega, C. P., y Landeta-López, P. (2025). Website protection: An evaluation of the web application firewall. <em>Data and Metadata, 4</em>, Artículo 190. <a href="https://doi.org/10.56294/dm2025190">https://doi.org/10.56294/dm2025190</a></li>
+<li>Chindrus, C., y Caruntu, C.-F. (2025). Machine learning-based multilabel classification for web application firewalls: A comparative study. <em>Electronics, 14</em>(21), Artículo 4172. <a href="https://doi.org/10.3390/electronics14214172">https://doi.org/10.3390/electronics14214172</a></li>
+<li>Coscia, A., Dentamaro, V., Galantucci, S., Maci, A., y Pirlo, G. (2024). PROGESI: A PROxy grammar to enhance web application firewall for SQL injection prevention. <em>IEEE Access, 12</em>, 107689–107703. <a href="https://doi.org/10.1109/ACCESS.2024.3438092">https://doi.org/10.1109/ACCESS.2024.3438092</a></li>
+<li>Costa, J., Matos, R., Araujo, J., Li, J., Choi, E., Nguyen, T. A., Lee, J.-W., y Min, D. (2023). Software aging effects on Kubernetes in container orchestration systems for digital twin cloud infrastructures of urban air mobility. <em>Drones, 7</em>(1), Artículo 35. <a href="https://doi.org/10.3390/drones7010035">https://doi.org/10.3390/drones7010035</a></li>
+<li>Curipallo Martínez, M., Guevara-Vega, A., Reyes Narváez, A., Raura, G., y Barba Molina, H. (2025). Web application protection optimization through Coraza WAF: Performance assessment against OWASP risks in reverse proxy configurations. <em>Engineering Proceedings, 115</em>(1), Artículo 17. <a href="https://doi.org/10.3390/engproc2025115017">https://doi.org/10.3390/engproc2025115017</a></li>
+<li>Dawadi, B. R., Adhikari, B., y Srivastava, D. K. (2023). Deep learning technique-enabled web application firewall for the detection of web attacks. <em>Sensors, 23</em>(4), Artículo 2073. <a href="https://doi.org/10.3390/s23042073">https://doi.org/10.3390/s23042073</a></li>
+<li>Demirel, D. Y., y Sandikkaya, M. T. (2023). Web based anomaly detection using zero-shot learning with CNN. <em>IEEE Access, 11</em>, 91511–91525. <a href="https://doi.org/10.1109/ACCESS.2023.3303845">https://doi.org/10.1109/ACCESS.2023.3303845</a></li>
+<li>de Oliveira, L. T., Vendramin, A. C. B. K., de Santi, J., y Pigatto, D. F. (2025). Analysis of computational resource consumption of an intrusion detection system based on containerized network functions virtualization. <em>Journal of Internet Services and Applications, 16</em>(1), 683–695. <a href="https://doi.org/10.5753/jisa.2025.6112">https://doi.org/10.5753/jisa.2025.6112</a></li>
+<li>Deshpande, K. V., y Singh, J. (2024). Weighted transformer neural network for web attack detection using request URL. <em>Multimedia Tools and Applications, 83</em>(15), 43983–44007. <a href="https://doi.org/10.1007/s11042-023-17356-9">https://doi.org/10.1007/s11042-023-17356-9</a></li>
+<li>Dharmaadi, I. P. A., Athanasopoulos, E., y Turkmen, F. (2025). Fuzzing frameworks for server-side web applications: A survey. <em>International Journal of Information Security, 24</em>(2), Artículo 73. <a href="https://doi.org/10.1007/s10207-024-00979-w">https://doi.org/10.1007/s10207-024-00979-w</a></li>
+<li>Díaz-Verdejo, J., Muñoz-Calle, J., Estepa Alonso, A., Estepa Alonso, R., y Madinabeitia, G. (2022). On the detection capabilities of signature-based intrusion detection systems in the context of web attacks. <em>Applied Sciences, 12</em>(2), Artículo 852. <a href="https://doi.org/10.3390/app12020852">https://doi.org/10.3390/app12020852</a></li>
+<li>Durmuşkaya, M. E., y Bayraklı, S. (2025). Web application firewall based on machine learning models. <em>PeerJ Computer Science, 11</em>, Artículo e2975. <a href="https://doi.org/10.7717/peerj-cs.2975">https://doi.org/10.7717/peerj-cs.2975</a></li>
+<li>Floris, G., Scano, C., Montaruli, B., Demetrio, L., Valenza, A., Compagna, L., Ariu, D., Piras, L., Balzarotti, D., y Biggio, B. (2025). ModSec-AdvLearn: Countering adversarial SQL injections with robust machine learning. <em>IEEE Transactions on Information Forensics and Security, 20</em>, 6693–6705. <a href="https://doi.org/10.1109/TIFS.2025.3583234">https://doi.org/10.1109/TIFS.2025.3583234</a></li>
+<li>Fujii, S., Kakei, S., Hirotomo, M., Takita, M., Shiraishi, Y., Mohri, M., Kuzuno, H., y Morii, M. (2025). A+Block: Web security add-on service by just pointing to your website URL. <em>IEICE Transactions on Information and Systems, E108.D</em>(8), 933–946. <a href="https://doi.org/10.1587/transinf.2024DAK0002">https://doi.org/10.1587/transinf.2024DAK0002</a></li>
+<li>Gardner, K., Abdul Jaleel, J., Wickeham, A., y Doroudi, S. (2021). Scalable load balancing in the presence of heterogeneous servers. <em>ACM SIGMETRICS Performance Evaluation Review, 48</em>(3), 37–38. <a href="https://doi.org/10.1145/3453953.3453961">https://doi.org/10.1145/3453953.3453961</a></li>
+<li>Godinho, A., Rosado, J., Sá, F., Caldeira, F., y Cardoso, F. (2023). Torrent poisoning protection with a reverse proxy server. <em>Electronics, 12</em>(1), Artículo 165. <a href="https://doi.org/10.3390/electronics12010165">https://doi.org/10.3390/electronics12010165</a></li>
+<li>Guan, Y., He, J., Li, T., Zhao, H., y Ma, B. (2023). SSQLi: A black-box adversarial attack method for SQL injection based on reinforcement learning. <em>Future Internet, 15</em>(4), Artículo 133. <a href="https://doi.org/10.3390/fi15040133">https://doi.org/10.3390/fi15040133</a></li>
+<li>Han, J., y Ye, Y. (2023). Research on the application of load balancing in educational administration system. <em>Journal of Information Processing Systems, 19</em>(5), 702–712. <a href="https://doi.org/10.3745/JIPS.04.0289">https://doi.org/10.3745/JIPS.04.0289</a></li>
+<li>Hemmati, M., y Hadavi, M. A. (2022). Bypassing web application firewalls using deep reinforcement learning. <em>ISeCure, 14</em>(2), 131–145. <a href="https://doi.org/10.22042/isecure.2022.323140.744">https://doi.org/10.22042/isecure.2022.323140.744</a></li>
+<li>Huang, Q.-X., Chiu, M.-Y., Chen, Y.-F., y Sun, H.-M. (2022). Attacking websites: Detecting and preventing HTTP request smuggling attacks. <em>Security and Communication Networks, 2022</em>, Artículo 3121177. <a href="https://doi.org/10.1155/2022/3121177">https://doi.org/10.1155/2022/3121177</a></li>
+<li>International Organization for Standardization e International Electrotechnical Commission. (2022). <em>Information security, cybersecurity and privacy protection—Guidance on managing information security risks</em> (ISO/IEC 27005:2022). <a href="https://www.iso.org/standard/80585.html">https://www.iso.org/standard/80585.html</a></li>
+<li>Kakisim, A. G. (2024). A deep learning approach based on multi-view consensus for SQL injection detection. <em>International Journal of Information Security, 23</em>(2), 1541–1556. <a href="https://doi.org/10.1007/s10207-023-00791-y">https://doi.org/10.1007/s10207-023-00791-y</a></li>
+<li>Kara, M. (2026). Log analysis and evaluation of DoS attacks in ModSecurity-based web application firewalls. <em>Applied Sciences, 16</em>(13), Artículo 6460. <a href="https://doi.org/10.3390/app16136460">https://doi.org/10.3390/app16136460</a></li>
+<li><em>Keepalived</em>. (2022). Keepalived (Versión 2.2.7) [Software]. <a href="https://www.keepalived.org/download/">https://www.keepalived.org/download/</a></li>
+<li>Komadina, A., Kovačević, I., Štengl, B., y Groš, S. (2024). Comparative analysis of anomaly detection approaches in firewall logs: Integrating light-weight synthesis of security logs and artificially generated attack detection. <em>Sensors, 24</em>(8), Artículo 2636. <a href="https://doi.org/10.3390/s24082636">https://doi.org/10.3390/s24082636</a></li>
+<li>Kumi, S., Lim, C., y Lee, S.-G. (2021). Malicious URL detection based on associative classification. <em>Entropy, 23</em>(2), Artículo 182. <a href="https://doi.org/10.3390/e23020182">https://doi.org/10.3390/e23020182</a></li>
+<li>Kwon, H.-Y., Kim, T., y Lee, M.-K. (2022). Advanced intrusion detection combining signature-based and behavior-based detection methods. <em>Electronics, 11</em>(6), Artículo 867. <a href="https://doi.org/10.3390/electronics11060867">https://doi.org/10.3390/electronics11060867</a></li>
+<li>Lakhno, V., Blozva, A., Kasatkin, D., Chubaievskyi, V., Shestak, Y., Tyshchenko, D., y Brzhanov, R. (2022). Experimental studies of the features of using WAF to protect internal services in the zero trust structure. <em>Journal of Theoretical and Applied Information Technology, 100</em>(3), 705–721. <a href="https://www.jatit.org/volumes/Vol100No3/11Vol100No3.pdf">https://www.jatit.org/volumes/Vol100No3/11Vol100No3.pdf</a></li>
+<li>Liu, Y., y Dai, Y. (2024). Deep learning in cybersecurity: A hybrid BERT–LSTM network for SQL injection attack detection. <em>IET Information Security, 2024</em>(1), Artículo 5565950. <a href="https://doi.org/10.1049/2024/5565950">https://doi.org/10.1049/2024/5565950</a></li>
+<li>Lu, D., Fei, J., y Liu, L. (2023). A semantic learning-based SQL injection attack detection technology. <em>Electronics, 12</em>(6), Artículo 1344. <a href="https://doi.org/10.3390/electronics12061344">https://doi.org/10.3390/electronics12061344</a></li>
+<li>Lu, J., Wei, Z., Qin, Z., Chang, Y., y Zhang, S. (2022). Resolving cross-site scripting attacks through fusion verification and machine learning. <em>Mathematics, 10</em>(20), Artículo 3787. <a href="https://doi.org/10.3390/math10203787">https://doi.org/10.3390/math10203787</a></li>
+<li>Lu, P., Zhong, X., Xu, W., y Wang, Y. (2026). A multi-source feedback-driven framework for generating WAF test cases. <em>Future Internet, 18</em>(3), Artículo 167. <a href="https://doi.org/10.3390/fi18030167">https://doi.org/10.3390/fi18030167</a></li>
+<li>Lucz, G., y Forstner, B. (2025). A thirty-day dataset of malicious HTTP requests blocked by OWASP ModSecurity on a production web server. <em>Data, 10</em>(11), Artículo 186. <a href="https://doi.org/10.3390/data10110186">https://doi.org/10.3390/data10110186</a></li>
+<li>Ma, C., y Chi, Y. (2022). Evaluation test and improvement of load balancing algorithms of Nginx. <em>IEEE Access, 10</em>, 14311–14324. <a href="https://doi.org/10.1109/ACCESS.2022.3146422">https://doi.org/10.1109/ACCESS.2022.3146422</a></li>
+<li>Mauricio, L., y Rubinstein, M. (2023). A network function virtualization architecture for automatic and efficient detection and mitigation against web application malware. <em>Journal of Internet Services and Applications, 14</em>(1), 10–20. <a href="https://doi.org/10.5753/jisa.2023.2847">https://doi.org/10.5753/jisa.2023.2847</a></li>
+<li>Mudhoep, D. I., Linawati, y Oka Saputra. (2021). Kombinasi protokol routing OSPF dan BGP dengan VRRP, HSRP, dan GLBP. <em>Jurnal Nasional Teknik Elektro dan Teknologi Informasi, 10</em>(1), 1–10. <a href="https://doi.org/10.22146/jnteti.v10i1.942">https://doi.org/10.22146/jnteti.v10i1.942</a></li>
+<li>National Institute of Standards and Technology. (2024). <em>The NIST Cybersecurity Framework (CSF) 2.0</em> (NIST CSWP 29). <a href="https://doi.org/10.6028/NIST.CSWP.29">https://doi.org/10.6028/NIST.CSWP.29</a></li>
+<li>Nelson, A., Rekhi, S., Souppaya, M., y Scarfone, K. (2025). <em>Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile</em> (NIST SP 800-61r3). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-61r3">https://doi.org/10.6028/NIST.SP.800-61r3</a></li>
+<li>NGINX. (s. f.). <em>Nginx download</em>. Recuperado el 10 de noviembre de 2026, de <a href="https://nginx.org/en/download.html">https://nginx.org/en/download.html</a></li>
+<li>Odeh, A., y Abu Taleb, A. (2024). XSSer: Hybrid deep learning for enhanced cross-site scripting detection. <em>Bulletin of Electrical Engineering and Informatics, 13</em>(5), 3317–3325. <a href="https://doi.org/10.11591/eei.v13i5.7905">https://doi.org/10.11591/eei.v13i5.7905</a></li>
+<li>Oracle. (s. f.). <em>Change log for Oracle VirtualBox 7.2</em>. Recuperado el 10 de noviembre de 2026, de <a href="https://docs.oracle.com/en/virtualization/virtualbox/7.2/relnotes/ChangeLog.html">https://docs.oracle.com/en/virtualization/virtualbox/7.2/relnotes/ChangeLog.html</a></li>
+<li>OWASP CRS Project. (2022). <em>OWASP Core Rule Set</em> (Versión 3.3.4) [Software]. GitHub. <a href="https://github.com/coreruleset/coreruleset/releases/tag/v3.3.4">https://github.com/coreruleset/coreruleset/releases/tag/v3.3.4</a></li>
+<li>OWASP CRS Project. (s. f.). <em>CRS documentation</em>. Recuperado el 10 de noviembre de 2026, de <a href="https://coreruleset.org/docs/index.print">https://coreruleset.org/docs/index.print</a></li>
+<li>OWASP ModSecurity Project. (2022). <em>ModSecurity-nginx</em> (Versión 1.0.3) [Software]. GitHub. <a href="https://github.com/owasp-modsecurity/ModSecurity-nginx/releases/tag/v1.0.3">https://github.com/owasp-modsecurity/ModSecurity-nginx/releases/tag/v1.0.3</a></li>
+<li>OWASP <em>ModSecurity</em> Project. (2023). ModSecurity (Versión 3.0.9) [Software]. GitHub. <a href="https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v3.0.9">https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v3.0.9</a></li>
+<li>Parmaksız, H. (2026). An empirical infrastructure-level assessment of web application firewall deployments across university web domains in Türkiye. <em>Mühendislik Bilimleri ve Araştırmaları Dergisi, 8</em>(1), 44–55. <a href="https://doi.org/10.46387/bjesr.1844312">https://doi.org/10.46387/bjesr.1844312</a></li>
+<li>Prinafsika, Junaidi, A., y Muharrom Al Haromainy, M. (2025). Cloud-based high availability architecture using least connection load balancer and integrated alert system. <em>bit-Tech, 8</em>(1), 263–274. <a href="https://doi.org/10.32877/bt.v8i1.2520">https://doi.org/10.32877/bt.v8i1.2520</a></li>
+<li>Protić, D., y Stanković, M. (2023). Cybersecurity attacks: Which dataset should be used to evaluate an intrusion detection system? <em>Vojnotehnicki glasnik, 71</em>(4), 970–995. <a href="https://doi.org/10.5937/vojtehg71-46524">https://doi.org/10.5937/vojtehg71-46524</a></li>
+<li>Qu, Z., Ling, X., Wang, T., Chen, X., Ji, S., y Wu, C. (2024). AdvSQLi: Generating adversarial SQL injections against real-world WAF-as-a-service. <em>IEEE Transactions on Information Forensics and Security, 19</em>, 2623–2638. <a href="https://doi.org/10.1109/TIFS.2024.3350911">https://doi.org/10.1109/TIFS.2024.3350911</a></li>
+<li>Reyes Narváez, A., Curipallo Martínez, M., Reyes Narváez, E., Lara, F., Reyes Narváez, E. P., y Barba Molina, H. (2025). Evaluation framework for false positives in open-source WAFs based on OWASP CRS paranoia levels: A systematic approach for comparative measurement. <em>Engineering Proceedings, 115</em>(1), Artículo 1. <a href="https://doi.org/10.3390/engproc2025115001">https://doi.org/10.3390/engproc2025115001</a></li>
+<li>Reyes Narváez, A., Curipallo Martínez, M., y Barba Molina, H. (2026). AutoEx: A log-driven framework for automated exception rule generation in OWASP CRS-based web application firewalls. <em>Electronics, 15</em>(9), Artículo 1877. <a href="https://doi.org/10.3390/electronics15091877">https://doi.org/10.3390/electronics15091877</a></li>
+<li>Román-Gallego, J.-Á., Pérez-Delgado, M.-L., Viñuela, M. L., y Vega-Hernández, M.-C. (2023). Artificial intelligence web application firewall for advanced detection of web injection attacks. <em>Expert Systems, 42</em>(1), Artículo e13505. <a href="https://doi.org/10.1111/exsy.13505">https://doi.org/10.1111/exsy.13505</a></li>
+<li>Rosca, C.-M., Stancu, A., y Popescu, C. (2025). Machine learning models for SQL injection detection. <em>Electronics, 14</em>(17), Artículo 3420. <a href="https://doi.org/10.3390/electronics14173420">https://doi.org/10.3390/electronics14173420</a></li>
+<li>Rus, A.-C., El-Hajj, M., y Sarmah, D. K. (2024). NAISS: A reverse proxy approach to mitigate MageCart’s e-skimmers in e-commerce. <em>Computers &amp; Security, 140</em>, Artículo 103797. <a href="https://doi.org/10.1016/j.cose.2024.103797">https://doi.org/10.1016/j.cose.2024.103797</a></li>
+<li>Schrötter, M., Niemann, A., y Schnor, B. (2024). A comparison of neural-network-based intrusion detection against signature-based detection in IoT networks. <em>Information, 15</em>(3), Artículo 164. <a href="https://doi.org/10.3390/info15030164">https://doi.org/10.3390/info15030164</a></li>
+<li>Sepczuk, M., y Sosnowski, K. (2026). Using the reinforcement learning agent to test the correctness of rule configuration in web application firewalls. <em>IEEE Access, 14</em>, 2134–2151. <a href="https://doi.org/10.1109/ACCESS.2025.3650335">https://doi.org/10.1109/ACCESS.2025.3650335</a></li>
+<li>Shaheed, A., y Kurdy, M. H. D. B. (2022). Web application firewall using machine learning and features engineering. <em>Security and Communication Networks, 2022</em>, Artículo 5280158. <a href="https://doi.org/10.1155/2022/5280158">https://doi.org/10.1155/2022/5280158</a></li>
+<li>Shahid, W. B., Aslam, B., Abbas, H., Khalid, S. B., y Afzal, H. (2022). An enhanced deep learning based framework for web attacks detection, mitigation and attacker profiling. <em>Journal of Network and Computer Applications, 198</em>, Artículo 103270. <a href="https://doi.org/10.1016/j.jnca.2021.103270">https://doi.org/10.1016/j.jnca.2021.103270</a></li>
+<li>Sharma, S., y Chen, Z. (2024). A systematic study of adversarial attacks against network intrusion detection systems. <em>Electronics, 13</em>(24), Artículo 5030. <a href="https://doi.org/10.3390/electronics13245030">https://doi.org/10.3390/electronics13245030</a></li>
+<li>Sime, R., Sezgin, N., y Ağgün, F. (2025). An integrated web security application: Integration of Nginx reverse proxy, Fail2ban, WAF, PostgreSQL and Laravel. <em>Balkan Journal of Electrical and Computer Engineering, 13</em>(1), 106–111. <a href="https://doi.org/10.17694/bajece.1547456">https://doi.org/10.17694/bajece.1547456</a></li>
+<li>Spangler, I. (2019). <em>CSIC 2010 web application attacks</em> [Conjunto de datos]. Kaggle. <a href="https://www.kaggle.com/datasets/ispangler/csic-2010-web-application-attacks">https://www.kaggle.com/datasets/ispangler/csic-2010-web-application-attacks</a></li>
+<li>Sun, H., Du, Y., y Li, Q. (2023). Deep learning-based detection technology for SQL injection research and implementation. <em>Applied Sciences, 13</em>(16), Artículo 9466. <a href="https://doi.org/10.3390/app13169466">https://doi.org/10.3390/app13169466</a></li>
+<li>Tadhani, J. R., Vekariya, V., Sorathiya, V., Alshathri, S., y El-Shafai, W. (2024). Securing web applications against XSS and SQLi attacks using a novel deep learning approach. <em>Scientific Reports, 14</em>(1), Artículo 1803. <a href="https://doi.org/10.1038/s41598-023-48845-4">https://doi.org/10.1038/s41598-023-48845-4</a></li>
+<li>Taqi, A. K., Hassan, H. J., y Abdulsaheb, G. M. (2026). Risk-calibrated mitigation of XSS and SQL injection in JSON API traffic using deep learning and class-specific thresholds. <em>International Journal of Safety and Security Engineering, 16</em>(8), 1803–1814. <a href="https://doi.org/10.18280/ijsse.160811">https://doi.org/10.18280/ijsse.160811</a></li>
+<li>Temoshok, D., Fenton, J., Choong, Y.-Y., Lefkovitz, N., Regenscheid, A., Galluzzo, R., y Richer, J. (2025). <em>Digital identity guidelines: Authentication and authenticator management</em> (NIST SP 800-63B-4). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-63b-4">https://doi.org/10.6028/NIST.SP.800-63b-4</a></li>
+<li>Toprak, S., y Yavuz, A. G. (2022). Web application firewall based on anomaly detection using deep learning. <em>Acta Infologica, 6</em>(2), 219–244. <a href="https://doi.org/10.26650/acin.1039042">https://doi.org/10.26650/acin.1039042</a></li>
+<li>Torrano-Giménez, C., Pérez-Villegas, A., y Álvarez Marañón, G. (2010). <em>HTTP dataset CSIC 2010</em> [Conjunto de datos]. Information Security Institute of CSIC (Spanish National Research Council). <a href="https://www.tic.itefi.csic.es/dataset/">https://www.tic.itefi.csic.es/dataset/</a></li>
+<li>Tuyishime, E., Balan, T. C., Cotfas, P. A., Cotfas, D. T., y Rekeraho, A. (2023). Enhancing cloud security—Proactive threat monitoring and detection using a SIEM-based approach. <em>Applied Sciences, 13</em>(22), Artículo 12359. <a href="https://doi.org/10.3390/app132212359">https://doi.org/10.3390/app132212359</a></li>
+<li>Wang, J., y Kai, Z. (2021). Performance analysis and optimization of Nginx-based web server. <em>Journal of Physics: Conference Series, 1955</em>(1), Artículo 012033. <a href="https://doi.org/10.1088/1742-6596/1955/1/012033">https://doi.org/10.1088/1742-6596/1955/1/012033</a></li>
+<li>Wang, T., Xu, Y., y Tang, Z. (2024). Toward fast network intrusion detection for web services: Partial-flow feature extraction and dataset construction. <em>International Journal of Web Information Systems, 21</em>(1), 77–95. <a href="https://doi.org/10.1108/ijwis-09-2024-0261">https://doi.org/10.1108/ijwis-09-2024-0261</a></li>
+<li>Wu, C., Chen, J., Zhu, S., Feng, W., He, K., Du, R., y Xiang, Y. (2025). WAFBooster: Automatic boosting of WAF security against mutated malicious payloads. <em>IEEE Transactions on Dependable and Secure Computing, 22</em>(2), 1118–1131. <a href="https://doi.org/10.1109/TDSC.2024.3429271">https://doi.org/10.1109/TDSC.2024.3429271</a></li>
+<li>Yusuf, R. F., Chaudhary, A., y Choi, S. (2026). SeqSQLi: Sequential SQL injection WAF bypass via deep reinforcement learning. <em>Electronics, 15</em>(22), Artículo 5385. <a href="https://doi.org/10.3390/electronics15225385">https://doi.org/10.3390/electronics15225385</a></li>
+<li>Zhang, B., Liu, C., Ren, R., Wang, Q., y Ren, J. (2026). BWAFSQLi: Bypassing web application firewall with adversarial SQL injections. <em>ACM Transactions on Software Engineering and Methodology, 35</em>(9), 1–44. <a href="https://doi.org/10.1145/3788286">https://doi.org/10.1145/3788286</a></li>
+<li>Zhang, T., Huang, H., Lu, Y., Zhu, K., y Zhao, J. (2023). State-sensitive black-box web application scanning for cross-site scripting vulnerability detection. <em>Applied Sciences, 13</em>(16), Artículo 9212. <a href="https://doi.org/10.3390/app13169212">https://doi.org/10.3390/app13169212</a></li>
+<li>Zhou, H., y Yong, C. H. (2024). Implement HPA for Nginx service using custom metrics under Kubernetes framework. <em>IEEE Access, 12</em>, 189722–189734. <a href="https://doi.org/10.1109/ACCESS.2024.3509876">https://doi.org/10.1109/ACCESS.2024.3509876</a></li>
+</ol>
+
+</main>
+</body>
+</html>

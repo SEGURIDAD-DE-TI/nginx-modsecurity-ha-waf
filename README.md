@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🛡️ Proxy inverso seguro de alta disponibilidad con WAF
+# 🛡️ Detección de ataques, conmutación por error y sobrecarga de rendimiento de ModSecurity con OWASP CRS en proxies inversos redundantes
 
-**ModSecurity + OWASP CRS sobre Nginx, con conmutación automática mediante Keepalived y evaluación automatizada**
+**Evaluación experimental de un WAF de código abierto en dos proxies Nginx redundantes con Keepalived (VRRP)**
 
 ![Nginx](https://img.shields.io/badge/Nginx-1.22.1-009639?logo=nginx&logoColor=white)
 ![ModSecurity](https://img.shields.io/badge/ModSecurity-3.0.9-D22128)
@@ -15,13 +15,19 @@
 Curso **Seguridad de Tecnologías de Información** · Universidad Privada de Tacna · Ingeniería de Sistemas · 2026-II
 Docente: Dr. Renzo Alberto Taco Coayla
 
-🌐 **[Sitio del proyecto](https://seguridad-de-ti.github.io/nginx-modsecurity-ha-waf/)**
+🌐 **[Sitio del proyecto](https://seguridad-de-ti.github.io/nginx-modsecurity-ha-waf/)** · 📄 **[Artículo (PDF)](docs/articulo-imrd.pdf)**
 
 </div>
 
 ---
 
 ## 📌 ¿De qué trata?
+
+El artículo, en formato IMRD (introducción, métodos, resultados y discusión), responde a tres preguntas:
+
+1. **P1** ¿Qué proporción de ataques web bloquea ModSecurity con CRS en PL1 y con qué tasa de falsos positivos?
+2. **P2** ¿Cuánto tarda un par de proxies con VRRP en restablecer el servicio protegido tras la falla del nodo principal?
+3. **P3** ¿Cuánto rendimiento cuesta la inspección frente al mismo proxy sin WAF?
 
 Un laboratorio de **3 máquinas virtuales** que protege una aplicación web y mantiene el servicio ante la caída de un nodo:
 
@@ -73,12 +79,12 @@ Solo un proxy atiende la VIP a la vez; ambos tienen el WAF activo y la misma con
 | :-- | :-: | :-: | :-: |
 | 🎯 Ataques bloqueados (TPR) | ≥ 90 % | **79,3 %** (IC 95 %: 75,4 – 82,7) | 🔴 Insuficiente |
 | ✅ Falsos positivos (FPR) | ≤ 1 % | **0,33 %** | 🟢 Excelente |
-| ⚡ Failover medio | ≤ 5 s | **3,4 s** · 100 % restablecidos | 🟡 Aceptable |
+| ⚡ Failover medio | ≤ 5 s | **3,45 s** (mediana 3,0 s) · 100 % restablecidos | 🟡 Aceptable |
 | 📉 Pérdida de solicitudes (RLR) | ≤ 10 % | **4,94 %** | 🟢 Excelente |
 | ⏱️ Sobrecarga de RPS del WAF | ≤ 30 % | **57 %** · 0 % errores | 🔴 Insuficiente |
 
 - **Seguridad:** 100 % en inyección de comandos y 98,9 % en XSS; SQLi (49,6 %) y LFI (74,8 %) concentran los ataques no bloqueados.
-- **Alta disponibilidad:** VM2 asumió el servicio en los 60 ensayos.
+- **Alta disponibilidad:** VM2 asumió el servicio en los 60 ensayos; apagar VM1 o desconectar su red no difiere significativamente (Mann-Whitney, p = 0,24).
 - **Rendimiento:** con WAF el sistema se satura en ~600 RPS frente a ~1900 RPS sin WAF.
 
 ## 📂 Contenido del repositorio
@@ -87,6 +93,7 @@ Este repositorio publica el sitio del proyecto con **GitHub Pages**.
 
 ```
 index.html           sitio del proyecto (una sola página)
+articulo/            fuente del artículo (HTML), figuras y scripts que las generan
 assets/              estilos, scripts, favicon y gráficos de resultados
 docs/                documentos en PDF y referencias (.ris)
 files/               script de pruebas y datos comprimidos
@@ -109,6 +116,13 @@ Cada tarjeta del sitio se activa automáticamente al subir su archivo con este n
 | Datos crudos y resultados | `files/datos-resultados.zip` |
 
 Para ver el sitio en local: `python -m http.server 8000` y abrir `http://localhost:8000`.
+
+### 🧾 Regenerar el artículo
+
+```bash
+python articulo/generar_figuras.py   # figuras y cifras desde files/datos-resultados.zip
+python articulo/construir_pdf.py     # docs/articulo-imrd.pdf con Chrome o Edge
+```
 
 ## ⚠️ Limitaciones
 

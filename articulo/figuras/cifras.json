@@ -1,0 +1,240 @@
+{
+  "seguridad": {
+    "TP": 375,
+    "FN": 98,
+    "TN": 299,
+    "FP": 1,
+    "TPR": 79.281,
+    "TPR_IC": [
+      75.4,
+      82.691
+    ],
+    "FPR": 0.333,
+    "FPR_IC": [
+      0.059,
+      1.864
+    ],
+    "precision": 99.734,
+    "F1": 88.339,
+    "exactitud": 87.193,
+    "por_tipo": {
+      "Inyección de comandos": {
+        "bloqueadas": 128,
+        "n": 128,
+        "tasa": 100.0,
+        "IC": [
+          97.086,
+          100.0
+        ]
+      },
+      "XSS": {
+        "bloqueadas": 88,
+        "n": 89,
+        "tasa": 98.876,
+        "IC": [
+          93.907,
+          99.801
+        ]
+      },
+      "Recorrido de directorios": {
+        "bloqueadas": 95,
+        "n": 127,
+        "tasa": 74.803,
+        "IC": [
+          66.6,
+          81.549
+        ]
+      },
+      "Inyección SQL": {
+        "bloqueadas": 64,
+        "n": 129,
+        "tasa": 49.612,
+        "IC": [
+          41.121,
+          58.126
+        ]
+      }
+    },
+    "reglas_distintas": 41,
+    "falso_positivo": [
+      "exec summary template"
+    ]
+  },
+  "alta_disponibilidad": {
+    "M1": {
+      "n": 30,
+      "failover_media": 3916.3,
+      "failover_IC": [
+        2115.652,
+        5716.948
+      ],
+      "failover_mediana": 3000.5,
+      "failover_min": 2299.0,
+      "failover_max": 29400.0,
+      "RLR_media": 4.995,
+      "failback_media": 36.667,
+      "restablecidos_pct": 100.0,
+      "atipicos_IQR": [
+        9
+      ]
+    },
+    "M2": {
+      "n": 30,
+      "failover_media": 2979.9,
+      "failover_IC": [
+        2866.723,
+        3093.077
+      ],
+      "failover_mediana": 2900.0,
+      "failover_min": 2500.0,
+      "failover_max": 3600.0,
+      "RLR_media": 4.895,
+      "failback_media": 326.7,
+      "restablecidos_pct": 100.0,
+      "atipicos_IQR": []
+    },
+    "Total": {
+      "n": 60,
+      "failover_media": 3448.1,
+      "failover_IC": [
+        2564.562,
+        4331.638
+      ],
+      "failover_mediana": 3000.0,
+      "failover_min": 2299.0,
+      "failover_max": 29400.0,
+      "RLR_media": 4.945,
+      "failback_media": 181.683,
+      "restablecidos_pct": 100.0,
+      "atipicos_IQR": [
+        9
+      ]
+    },
+    "mann_whitney_p": 0.244,
+    "levene_p": 0.327
+  },
+  "ensayo_representativo": {
+    "ensayo": 6,
+    "metodo": "M2",
+    "failover_ms": 3000
+  },
+  "rendimiento": {
+    "C1": {
+      "E0": {
+        "n": 20,
+        "rps": [
+          984.252,
+          871.551,
+          1096.952
+        ],
+        "lat": [
+          10.84,
+          9.362,
+          12.318
+        ],
+        "p95": 24.84,
+        "p99": 46.865,
+        "cv_rps": 24.466,
+        "errores": 0
+      },
+      "E1": {
+        "n": 20,
+        "rps": [
+          549.82,
+          493.195,
+          606.446
+        ],
+        "lat": [
+          19.385,
+          16.619,
+          22.151
+        ],
+        "p95": 45.085,
+        "p99": 55.15,
+        "cv_rps": 22.005,
+        "errores": 0
+      },
+      "sobrecarga_rps": 44.138,
+      "sobrecarga_lat": 78.828,
+      "welch_p_rps": 0.0
+    },
+    "C2": {
+      "E0": {
+        "n": 20,
+        "rps": [
+          1482.297,
+          1127.709,
+          1836.885
+        ],
+        "lat": [
+          22.465,
+          16.541,
+          28.389
+        ],
+        "p95": 45.53,
+        "p99": 67.895,
+        "cv_rps": 51.113,
+        "errores": 0
+      },
+      "E1": {
+        "n": 20,
+        "rps": [
+          604.435,
+          574.542,
+          634.327
+        ],
+        "lat": [
+          41.875,
+          39.187,
+          44.563
+        ],
+        "p95": 108.715,
+        "p99": 129.46,
+        "cv_rps": 10.567,
+        "errores": 0
+      },
+      "sobrecarga_rps": 59.223,
+      "sobrecarga_lat": 86.401,
+      "welch_p_rps": 0.0
+    },
+    "C3": {
+      "E0": {
+        "n": 18,
+        "rps": [
+          1917.8,
+          1584.492,
+          2251.107
+        ],
+        "lat": [
+          32.089,
+          22.108,
+          42.07
+        ],
+        "p95": 74.283,
+        "p99": 125.917,
+        "cv_rps": 34.949,
+        "errores": 0
+      },
+      "E1": {
+        "n": 20,
+        "rps": [
+          616.596,
+          600.792,
+          632.401
+        ],
+        "lat": [
+          81.18,
+          79.081,
+          83.279
+        ],
+        "p95": 194.34,
+        "p99": 235.02,
+        "cv_rps": 5.477,
+        "errores": 0
+      },
+      "sobrecarga_rps": 67.849,
+      "sobrecarga_lat": 152.985,
+      "welch_p_rps": 0.0
+    }
+  }
+}

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ Detección de ataques, conmutación por error y sobrecarga de rendimiento de ModSecurity con OWASP CRS en proxies inversos redundantes
+# 🛡️ Detección, conmutación y rendimiento de un WAF de código abierto en proxies inversos redundantes
 
 **Evaluación experimental de un WAF de código abierto en dos proxies Nginx redundantes con Keepalived (VRRP)**
 

@@ -33,10 +33,12 @@ SEG = BASE + "seg/seg_20261129_1148/"
 HA = BASE + "ha/ha_20261129_1523/"
 REN = BASE + "ren/ren_20261129_1339/"
 
-# Escala de grises, como en una revista impresa
-AZUL = "#333333"
-GRIS = "#8c8c8c"
-NARANJA = "#9e9e9e"
+# Paleta habitual en figuras de revista (tonos de la paleta tab10 de matplotlib)
+AZUL = "#1f77b4"
+GRIS = "#7f7f7f"
+NARANJA = "#ff7f0e"
+VERDE = "#2ca02c"
+ROJO = "#d62728"
 plt.rcParams.update({
     "font.family": ["Times New Roman", "DejaVu Serif"],
     "font.size": 8.5,
@@ -172,10 +174,10 @@ rng = np.random.default_rng(7)
 for i, (metodo, nombre) in enumerate([("M1", "M1: apagado\nabrupto"), ("M2", "M2: desconexión\nde la interfaz")]):
     v = ha.loc[ha["metodo"] == metodo, "failover_ms"].to_numpy() / 1000
     ax.boxplot(v, positions=[i], widths=0.45, showfliers=False, patch_artist=True,
-               boxprops=dict(facecolor="#e6e6e6", edgecolor=AZUL, lw=0.7),
-               medianprops=dict(color=AZUL, lw=1.1), whiskerprops=dict(color=AZUL, lw=0.7),
-               capprops=dict(color=AZUL, lw=0.7))
-    ax.scatter(i + rng.uniform(-0.13, 0.13, len(v)), v, s=7, color="black", alpha=0.65, zorder=3, lw=0)
+               boxprops=dict(facecolor=(AZUL, NARANJA)[i] + "40", edgecolor=(AZUL, NARANJA)[i], lw=0.8),
+               medianprops=dict(color=(AZUL, NARANJA)[i], lw=1.3), whiskerprops=dict(color=(AZUL, NARANJA)[i], lw=0.8),
+               capprops=dict(color=(AZUL, NARANJA)[i], lw=0.8))
+    ax.scatter(i + rng.uniform(-0.13, 0.13, len(v)), v, s=7, color=(AZUL, NARANJA)[i], alpha=0.9, zorder=3, lw=0)
 ax.set_xticks([0, 1], ["M1: apagado\nabrupto", "M2: desconexión\nde la interfaz"])
 ax.set_yscale("log")
 ax.set_yticks([2, 3, 5, 10, 30], ["2", "3", "5", "10", "30"])
@@ -199,11 +201,11 @@ e = e[(e["t"] >= -3) & (e["t"] <= 8)]
 cifras["ensayo_representativo"] = {"ensayo": rep, "metodo": fila["metodo"], "failover_ms": int(fila["failover_ms"])}
 fig, ax = plt.subplots(figsize=(3.35, 1.9))
 nivel = {"vm1": 2, "vm2": 1}
-for nodo, color, nombre in [("vm1", AZUL, "VM 1 (principal)"), ("vm2", NARANJA, "VM 2 (respaldo)")]:
+for nodo, color, nombre in [("vm1", AZUL, "VM 1 (principal)"), ("vm2", VERDE, "VM 2 (respaldo)")]:
     d = e[(e["http_code"] == 200) & (e["nodo"] == nodo)]
     ax.scatter(d["t"], [nivel[nodo]] * len(d), s=3, color=color, label=nombre, lw=0)
 d = e[e["http_code"] != 200]
-ax.scatter(d["t"], [0] * len(d), s=6, marker="x", color="black", lw=0.7, label="Sin respuesta")
+ax.scatter(d["t"], [0] * len(d), s=6, marker="x", color=ROJO, lw=0.7, label="Sin respuesta")
 ax.axvline(0, color=GRIS, ls="--", lw=0.7)
 ax.text(0.15, 2.3, "corte", fontsize=6.5, color=GRIS)
 fin = (fila["failover_ms"]) / 1000
@@ -244,7 +246,7 @@ cifras["rendimiento"] = res_ren
 
 conc = [10, 25, 50]
 fig, axs = plt.subplots(2, 1, figsize=(3.35, 3.9))
-for esc, color, mk, nombre in [("E0", GRIS, "o", "E0: sin WAF"), ("E1", AZUL, "s", "E1: con WAF")]:
+for esc, color, mk, nombre in [("E0", NARANJA, "o", "E0: sin WAF"), ("E1", AZUL, "s", "E1: con WAF")]:
     for ax, clave, ylab in [(axs[0], "rps", "Solicitudes por segundo"), (axs[1], "lat", "Latencia media (ms)")]:
         m = [res_ren[c][esc][clave][0] for c in ["C1", "C2", "C3"]]
         l = [res_ren[c][esc][clave][1] for c in ["C1", "C2", "C3"]]

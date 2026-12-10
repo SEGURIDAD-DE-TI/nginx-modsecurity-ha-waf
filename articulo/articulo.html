@@ -121,26 +121,26 @@
 <figure>
 <svg viewBox="0 0 340 196" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="8">
   <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#000"/></marker></defs>
-  <rect x="2" y="78" width="58" height="40" rx="3" fill="#ffffff" stroke="#000" stroke-width=".7"/>
+  <rect x="2" y="78" width="58" height="40" rx="3" fill="#f2f2f2" stroke="#555" stroke-width=".7"/>
   <text x="31" y="94" text-anchor="middle" font-weight="700">Cliente</text>
   <text x="31" y="104" text-anchor="middle" font-size="6.6">Windows, hey,</text>
   <text x="31" y="112" text-anchor="middle" font-size="6.6">waf_bench.py</text>
-  <rect x="78" y="80" width="58" height="36" rx="18" fill="#ffffff" stroke="#000" stroke-width=".8"/>
+  <rect x="78" y="80" width="58" height="36" rx="18" fill="#ffe8d1" stroke="#ff7f0e" stroke-width=".8"/>
   <text x="107" y="96" text-anchor="middle" font-weight="700">VIP</text>
   <text x="107" y="106" text-anchor="middle" font-size="6.6">192.168.56.100</text>
-  <rect x="158" y="14" width="92" height="58" rx="3" fill="#ececec" stroke="#000" stroke-width=".9"/>
+  <rect x="158" y="14" width="92" height="58" rx="3" fill="#dbe9f6" stroke="#1f77b4" stroke-width=".9"/>
   <text x="204" y="28" text-anchor="middle" font-weight="700">VM 1 · principal</text>
   <text x="204" y="39" text-anchor="middle" font-size="6.6">Nginx + ModSecurity + CRS</text>
   <text x="204" y="48" text-anchor="middle" font-size="6.6">:80 E1 (WAF) · :8080 E0</text>
   <text x="204" y="57" text-anchor="middle" font-size="6.6">Keepalived, prioridad 150</text>
   <text x="204" y="66" text-anchor="middle" font-size="6.6">.11 · 2 vCPU · 1,5 GB</text>
-  <rect x="158" y="124" width="92" height="58" rx="3" fill="#ffffff" stroke="#000" stroke-width=".9" stroke-dasharray="3 2"/>
+  <rect x="158" y="124" width="92" height="58" rx="3" fill="#e3f3e3" stroke="#2ca02c" stroke-width=".9" stroke-dasharray="3 2"/>
   <text x="204" y="138" text-anchor="middle" font-weight="700">VM 2 · respaldo</text>
   <text x="204" y="149" text-anchor="middle" font-size="6.6">Nginx + ModSecurity + CRS</text>
   <text x="204" y="158" text-anchor="middle" font-size="6.6">:80 E1 (WAF) · :8080 E0</text>
   <text x="204" y="167" text-anchor="middle" font-size="6.6">Keepalived, prioridad 100</text>
   <text x="204" y="176" text-anchor="middle" font-size="6.6">.12 · 1 vCPU · 1,5 GB</text>
-  <rect x="272" y="70" width="66" height="56" rx="3" fill="#ffffff" stroke="#000" stroke-width=".7"/>
+  <rect x="272" y="70" width="66" height="56" rx="3" fill="#f2f2f2" stroke="#555" stroke-width=".7"/>
   <text x="305" y="84" text-anchor="middle" font-weight="700">VM 3 · backend</text>
   <text x="305" y="96" text-anchor="middle" font-size="6.6">Nginx :8001 (b1)</text>
   <text x="305" y="105" text-anchor="middle" font-size="6.6">Nginx :8002 (b2)</text>
@@ -150,9 +150,9 @@
   <path d="M136 104Q148 104 148 126T156 153" fill="none" stroke="#000" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
   <path d="M250 43Q262 43 262 70T270 92" fill="none" stroke="#000" stroke-width=".8" marker-end="url(#f)"/>
   <path d="M250 153Q262 153 262 126T270 104" fill="none" stroke="#000" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
-  <path d="M204 72V124" stroke="#000" stroke-width="1" stroke-dasharray="1.5 2"/>
-  <text x="208" y="96" font-size="6.6" fill="#000">VRRP unicast</text>
-  <text x="208" y="104" font-size="6.6" fill="#000">advert_int 1 s</text>
+  <path d="M204 72V124" stroke="#ff7f0e" stroke-width="1" stroke-dasharray="1.5 2"/>
+  <text x="208" y="96" font-size="6.6" fill="#d35400">VRRP unicast</text>
+  <text x="208" y="104" font-size="6.6" fill="#d35400">advert_int 1 s</text>
 </svg>
 <figcaption><b>Figura 1.</b> Arquitectura experimental. El proxy que posee la IP virtual (VIP) atiende el tráfico; la línea discontinua indica la ruta que toma el nodo de respaldo tras la conmutación. Cada proxy publica E1 (con WAF) en el puerto 80 y E0 (sin WAF) en el 8080, con el mismo backend.</figcaption>
 </figure>

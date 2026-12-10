@@ -8,101 +8,84 @@
 <style>
   @page {
     size: A4;
-    margin: 20mm 17mm 20mm 17mm;
-    @top-left { content: "Artículo original"; font: italic 7.5pt "Cambria", "Times New Roman", serif; color: #555; }
-    @top-right { content: "Calizaya Ladera et al. · WAF en proxies inversos redundantes"; font: italic 7.5pt "Cambria", "Times New Roman", serif; color: #555; }
-    @bottom-center { content: counter(page) " de " counter(pages); font: 8pt "Cambria", "Times New Roman", serif; color: #444; }
+    margin: 22mm 18mm 20mm 18mm;
+    @top-left { content: "Calizaya Ladera et al."; font: italic 8pt "Times New Roman", serif; }
+    @top-right { content: "Detección, conmutación y rendimiento de un WAF de código abierto"; font: italic 8pt "Times New Roman", serif; }
+    @bottom-center { content: counter(page); font: 9pt "Times New Roman", serif; }
   }
   @page :first {
-    @top-left { content: none; }
+    @top-left { content: "Seguridad de Tecnologías de Información · Universidad Privada de Tacna · 2026"; font: 8pt "Times New Roman", serif; }
     @top-right { content: none; }
   }
   * { box-sizing: border-box; }
-  html { font-family: "Cambria", "Times New Roman", serif; font-size: 9.6pt; line-height: 1.36; color: #111; }
+  html { font-family: "Times New Roman", Times, serif; font-size: 10pt; line-height: 1.32; color: #000; }
   body { margin: 0; }
-  h1, h2, h3, .sans { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
+  a { color: #000; text-decoration: none; }
 
   /* ---------- portada ---------- */
-  .franja { display: flex; justify-content: space-between; border-bottom: 2px solid #1f4e79; padding-bottom: 4px; margin-bottom: 14px; font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #1f4e79; letter-spacing: .02em; }
-  .tipo { font-family: "Calibri", "Segoe UI", Arial, sans-serif; text-transform: uppercase; font-size: 8pt; letter-spacing: .12em; color: #c55a11; font-weight: 700; margin: 0 0 6px; }
-  h1 { font-size: 17pt; line-height: 1.18; margin: 0 0 6px; color: #0f2a44; font-weight: 700; }
-  .titulo-en { font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 11pt; font-style: italic; color: #444; margin: 0 0 12px; line-height: 1.25; }
-  .autores { font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 10.5pt; margin: 0 0 4px; }
-  .afiliacion { font-size: 8.3pt; color: #333; margin: 0 0 12px; }
-  .resumen { border-top: 1px solid #999; border-bottom: 1px solid #999; padding: 8px 0 6px; margin: 0 0 6px; font-size: 8.8pt; line-height: 1.33; text-align: justify; hyphens: auto; }
-  .resumen h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 4px; color: #1f4e79; }
-  .resumen p { margin: 0 0 3px; }
-  .resumen b.r { font-family: "Calibri", "Segoe UI", Arial, sans-serif; color: #1f4e79; }
-  .pc { margin: 5px 0 0; font-size: 8.6pt; }
-  .pc b { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
-  .meta { font-size: 7.8pt; color: #444; margin: 6px 0 12px; }
+  .cabecera { text-align: center; margin: 4mm 0 0; }
+  h1 { font-size: 16pt; line-height: 1.2; margin: 0 0 6px; font-weight: 700; }
+  .titulo-en { font-size: 11.5pt; font-style: italic; margin: 0 0 12px; line-height: 1.25; }
+  .autores { font-size: 11pt; margin: 0 0 4px; }
+  .afiliacion { font-size: 9pt; font-style: italic; margin: 0 0 16px; }
+  .resumen { margin: 0 8mm 8px; font-size: 9.2pt; line-height: 1.3; text-align: justify; hyphens: auto; }
+  .resumen h2 { font-size: 10pt; font-weight: 700; margin: 0 0 3px; }
+  .resumen p { margin: 0 0 4px; }
+  .resumen .bloque { margin-bottom: 9px; }
+  .pc { margin: 3px 0 0; }
+  .meta { font-size: 8.5pt; margin: 0 8mm 12px; padding-top: 6px; border-top: .6px solid #000; }
 
   /* ---------- cuerpo ---------- */
   .cuerpo { column-count: 2; column-gap: 7mm; text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
-  .cuerpo p { margin: 0 0 5px; text-indent: 1.1em; }
+  .cuerpo p { margin: 0 0 5px; text-indent: 1.2em; }
   .cuerpo h2 + p, .cuerpo h3 + p, .cuerpo figure + p, .cuerpo .tabla + p, .cuerpo .sin { text-indent: 0; }
-  .cuerpo h2 { font-size: 10.8pt; color: #0f2a44; margin: 11px 0 5px; break-after: avoid; text-transform: none; }
-  .cuerpo h3 { font-size: 9.6pt; font-style: italic; font-weight: 700; color: #1f4e79; margin: 8px 0 4px; break-after: avoid; }
+  .cuerpo h2 { font-size: 10.5pt; font-weight: 700; margin: 12px 0 5px; break-after: avoid; }
+  .cuerpo h3 { font-size: 10pt; font-style: italic; font-weight: 400; margin: 8px 0 4px; break-after: avoid; }
   .ancho { column-span: all; }
   figure { margin: 8px 0 10px; break-inside: avoid; }
   figure img, figure svg { display: block; width: 100%; height: auto; }
-  figcaption, .tabla .cap { font-size: 8.1pt; line-height: 1.3; text-align: left; margin-top: 4px; }
-  figcaption b, .tabla .cap b { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
+  figcaption, .tabla .cap { font-size: 8.8pt; line-height: 1.28; text-align: justify; margin-top: 4px; }
   .tabla { margin: 8px 0 10px; break-inside: avoid; }
   .tabla .cap { margin: 0 0 3px; }
-  table { border-collapse: collapse; width: 100%; font-size: 7.9pt; line-height: 1.25; }
-  thead th { border-top: 1.2px solid #111; border-bottom: .8px solid #111; font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-weight: 700; text-align: left; padding: 3px 4px; vertical-align: bottom; }
-  tbody td { padding: 2.2px 4px; vertical-align: top; }
-  tbody tr:last-child td { border-bottom: 1.2px solid #111; }
-  tr.sub td { border-top: .5px solid #888; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.4pt; line-height: 1.25; }
+  thead th { border-top: 1px solid #000; border-bottom: .6px solid #000; font-weight: 700; text-align: left; padding: 3px 4px; vertical-align: bottom; }
+  tbody td { padding: 2px 4px; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 1px solid #000; }
+  tr.sub td { border-top: .5px solid #000; }
   td.n, th.n { text-align: right; white-space: nowrap; }
-  .nota { font-size: 7.3pt; color: #333; margin-top: 3px; line-height: 1.25; }
+  .nota { font-size: 7.8pt; margin-top: 3px; line-height: 1.25; }
   .ec { text-align: center; margin: 5px 0 6px; font-style: italic; text-indent: 0 !important; }
-  code { font-family: Consolas, "Courier New", monospace; font-size: 8.2pt; }
+  code { font-family: "Courier New", monospace; font-size: 8.6pt; }
   ul.lista { margin: 2px 0 6px; padding-left: 15px; }
   ul.lista li { margin-bottom: 2px; }
 
   /* ---------- secciones finales ---------- */
-  .declaraciones { font-size: 8.3pt; line-height: 1.32; text-align: left; }
+  .declaraciones { font-size: 8.8pt; line-height: 1.3; text-align: justify; }
   .declaraciones p { text-indent: 0 !important; margin: 0 0 4px; }
-  .declaraciones b { font-family: "Calibri", "Segoe UI", Arial, sans-serif; }
-  ol.refs { list-style: none; padding: 0; margin: 0; font-size: 7.6pt; line-height: 1.27; text-align: left; hyphens: none; }
-  ol.refs li { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 2.4px; break-inside: avoid; overflow-wrap: anywhere; }
-  a { color: #1f4e79; text-decoration: none; }
+  ol.refs { list-style: none; padding: 0; margin: 0; font-size: 8pt; line-height: 1.25; text-align: left; hyphens: none; }
+  ol.refs li { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 2.5px; break-inside: avoid; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 
-<div class="franja"><span>Seguridad de Tecnologías de Información · Universidad Privada de Tacna</span><span>2026-II</span></div>
-
-<p class="tipo">Artículo original · Investigación experimental</p>
+<header class="cabecera">
 <h1>Detección, conmutación y rendimiento de un WAF de código abierto en proxies inversos redundantes</h1>
 <p class="titulo-en">Detection, failover and performance of an open-source WAF on redundant reverse proxies</p>
 
 <p class="autores">Andy Michael Calizaya Ladera, Cesar Nikolas Camac Melendez, Diego Fernando Castillo Mamani, Sergio Alberto Colque Ponce y Bruno Enrique Ancco Suaña</p>
 <p class="afiliacion">Escuela Profesional de Ingeniería de Sistemas, Facultad de Ingeniería, Universidad Privada de Tacna, Tacna, Perú.</p>
+</header>
 
 <section class="resumen">
-  <div class="dos">
-    <div>
-      <h2>Resumen</h2>
-      <p><b class="r">Contexto.</b> Los firewalls de aplicaciones web (WAF) basados en firmas protegen servicios expuestos a Internet, pero su eficacia, su efecto sobre la disponibilidad y su costo de rendimiento rara vez se miden juntos en una misma arquitectura.</p>
-      <p><b class="r">Objetivo.</b> Cuantificar la detección, la recuperación ante fallas y la sobrecarga de un WAF de código abierto desplegado en dos proxies inversos redundantes.</p>
-      <p><b class="r">Método.</b> Se construyó un laboratorio virtualizado con dos proxies Nginx 1.22.1 con ModSecurity 3.0.9 y OWASP CRS 3.3.4 (nivel de paranoia 1), una IP virtual gestionada por Keepalived (VRRP) y un backend con dos instancias. Con un script automatizado se ejecutaron tres experimentos: 773 solicitudes GET (473 ataques y 300 legítimas) enviadas con y sin WAF, 60 fallas inducidas del proxy principal y 120 mediciones de carga con 10, 25 y 50 conexiones concurrentes. Los resultados se reportan con intervalos de confianza del 95 % (IC 95 %).</p>
-      <p><b class="r">Resultados.</b> El WAF bloqueó el 79,3 % de los ataques (IC 95 %: 75,4–82,7 %) con 0,33 % de falsos positivos; la detección fue de 100 % en inyección de comandos, 98,9 % en XSS, 74,8 % en recorrido de directorios y 49,6 % en inyección SQL. El nodo de respaldo restableció el servicio en los 60 ensayos, con una conmutación media de 3,45 s (mediana 3,0 s) y una pérdida de 4,94 % de las solicitudes. La inspección redujo el rendimiento entre 44 % y 68 % y saturó el proxy en unas 600 solicitudes por segundo.</p>
-      <p><b class="r">Conclusiones.</b> La redundancia con VRRP preservó la protección durante las fallas, pero el nivel de paranoia 1 deja pasar variantes de inyección SQL y la inspección es el cuello de botella de la arquitectura.</p>
-      <p class="pc"><b>Palabras clave:</b> firewall de aplicaciones web; ModSecurity; OWASP CRS; proxy inverso; alta disponibilidad; VRRP; evaluación experimental.</p>
-    </div>
-    <div lang="en">
-      <h2>Abstract</h2>
-      <p><b class="r">Background.</b> Signature-based web application firewalls (WAFs) protect Internet-facing services, but their effectiveness, their effect on availability and their performance cost are seldom measured together on a single architecture.</p>
-      <p><b class="r">Objective.</b> To quantify the detection, failure recovery and overhead of an open-source WAF deployed on two redundant reverse proxies.</p>
-      <p><b class="r">Method.</b> A virtualised testbed was built with two Nginx 1.22.1 proxies running ModSecurity 3.0.9 and OWASP CRS 3.3.4 (paranoia level 1), a virtual IP managed by Keepalived (VRRP) and a two-instance backend. An automated script ran three experiments: 773 GET requests (473 attacks and 300 legitimate) sent with and without the WAF, 60 induced failures of the primary proxy and 120 load runs at 10, 25 and 50 concurrent connections. Results are reported with 95% confidence intervals (95% CI).</p>
-      <p><b class="r">Results.</b> The WAF blocked 79.3% of attacks (95% CI: 75.4–82.7%) with a 0.33% false-positive rate; detection was 100% for command injection, 98.9% for XSS, 74.8% for path traversal and 49.6% for SQL injection. The backup node restored service in all 60 trials, with a mean failover of 3.45 s (median 3.0 s) and 4.94% request loss. Inspection reduced throughput by 44–68% and saturated the proxy at about 600 requests per second.</p>
-      <p><b class="r">Conclusions.</b> VRRP redundancy preserved protection during failures, but paranoia level 1 misses SQL injection variants and inspection is the bottleneck of the architecture.</p>
-      <p class="pc"><b>Keywords:</b> web application firewall; ModSecurity; OWASP CRS; reverse proxy; high availability; VRRP; experimental evaluation.</p>
-    </div>
+  <div class="bloque">
+    <h2>Resumen</h2>
+    <p>Los firewalls de aplicaciones web (WAF) basados en firmas protegen servicios expuestos a Internet, pero su eficacia, su efecto sobre la disponibilidad y su costo de rendimiento rara vez se miden juntos en una misma arquitectura. Cuantificar la detección, la recuperación ante fallas y la sobrecarga de un WAF de código abierto desplegado en dos proxies inversos redundantes. Se construyó un laboratorio virtualizado con dos proxies Nginx 1.22.1 con ModSecurity 3.0.9 y OWASP CRS 3.3.4 (nivel de paranoia 1), una IP virtual gestionada por Keepalived (VRRP) y un backend con dos instancias. Con un script automatizado se ejecutaron tres experimentos: 773 solicitudes GET (473 ataques y 300 legítimas) enviadas con y sin WAF, 60 fallas inducidas del proxy principal y 120 mediciones de carga con 10, 25 y 50 conexiones concurrentes. Los resultados se reportan con intervalos de confianza del 95 % (IC 95 %). El WAF bloqueó el 79,3 % de los ataques (IC 95 %: 75,4–82,7 %) con 0,33 % de falsos positivos; la detección fue de 100 % en inyección de comandos, 98,9 % en XSS, 74,8 % en recorrido de directorios y 49,6 % en inyección SQL. El nodo de respaldo restableció el servicio en los 60 ensayos, con una conmutación media de 3,45 s (mediana 3,0 s) y una pérdida de 4,94 % de las solicitudes. La inspección redujo el rendimiento entre 44 % y 68 % y saturó el proxy en unas 600 solicitudes por segundo. La redundancia con VRRP preservó la protección durante las fallas, pero el nivel de paranoia 1 deja pasar variantes de inyección SQL y la inspección es el cuello de botella de la arquitectura.</p>
+    <p class="pc"><b>Palabras clave:</b> firewall de aplicaciones web; ModSecurity; OWASP CRS; proxy inverso; alta disponibilidad; VRRP; evaluación experimental.</p>
+  </div>
+  <div class="bloque" lang="en">
+    <h2>Abstract</h2>
+    <p>Signature-based web application firewalls (WAFs) protect Internet-facing services, but their effectiveness, their effect on availability and their performance cost are seldom measured together on a single architecture. To quantify the detection, failure recovery and overhead of an open-source WAF deployed on two redundant reverse proxies. A virtualised testbed was built with two Nginx 1.22.1 proxies running ModSecurity 3.0.9 and OWASP CRS 3.3.4 (paranoia level 1), a virtual IP managed by Keepalived (VRRP) and a two-instance backend. An automated script ran three experiments: 773 GET requests (473 attacks and 300 legitimate) sent with and without the WAF, 60 induced failures of the primary proxy and 120 load runs at 10, 25 and 50 concurrent connections. Results are reported with 95% confidence intervals (95% CI). The WAF blocked 79.3% of attacks (95% CI: 75.4–82.7%) with a 0.33% false-positive rate; detection was 100% for command injection, 98.9% for XSS, 74.8% for path traversal and 49.6% for SQL injection. The backup node restored service in all 60 trials, with a mean failover of 3.45 s (median 3.0 s) and 4.94% request loss. Inspection reduced throughput by 44–68% and saturated the proxy at about 600 requests per second. VRRP redundancy preserved protection during failures, but paranoia level 1 misses SQL injection variants and inspection is the bottleneck of the architecture.</p>
+    <p class="pc"><b>Keywords:</b> web application firewall; ModSecurity; OWASP CRS; reverse proxy; high availability; VRRP; experimental evaluation.</p>
   </div>
 </section>
 <p class="meta">Experimentos realizados el 29 de noviembre de 2026. Datos, scripts y configuraciones disponibles en https://github.com/SEGURIDAD-DE-TI/nginx-modsecurity-ha-waf.</p>
@@ -136,40 +119,40 @@
 <p>El laboratorio se montó en un único equipo físico (Intel Core i5-9400F de 6 núcleos, 16 GB de RAM y SSD NVMe) con Windows y Oracle VirtualBox 7.2.6 (Oracle, s. f.). Tres máquinas virtuales con Debian 12 compartieron una red solo-anfitrión 192.168.56.0/24 (Figura 1). VM 1 y VM 2 ejecutaron Nginx 1.22.1 (NGINX, s. f.), libModSecurity 3.0.9 (OWASP ModSecurity Project, 2023), el conector ModSecurity-nginx 1.0.3 (OWASP ModSecurity Project, 2022), OWASP CRS 3.3.4 (OWASP CRS Project, 2022) y Keepalived 2.2.7 (Keepalived, 2022). VM 3 alojó la aplicación de prueba como dos instancias de Nginx en los puertos 8001 y 8002, entre las que los proxies repartían las solicitudes. El anfitrión actuó a la vez como cliente de pruebas, con Python 3.11 y el generador de carga <code>hey</code>. La Tabla 1 resume los recursos.</p>
 
 <figure>
-<svg viewBox="0 0 340 196" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="8">
-  <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#333"/></marker></defs>
-  <rect x="2" y="78" width="58" height="40" rx="3" fill="#f2f2f2" stroke="#333" stroke-width=".7"/>
+<svg viewBox="0 0 340 196" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="8">
+  <defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#000"/></marker></defs>
+  <rect x="2" y="78" width="58" height="40" rx="3" fill="#ffffff" stroke="#000" stroke-width=".7"/>
   <text x="31" y="94" text-anchor="middle" font-weight="700">Cliente</text>
   <text x="31" y="104" text-anchor="middle" font-size="6.6">Windows, hey,</text>
   <text x="31" y="112" text-anchor="middle" font-size="6.6">waf_bench.py</text>
-  <rect x="78" y="80" width="58" height="36" rx="18" fill="#fbe5d6" stroke="#c55a11" stroke-width=".8"/>
+  <rect x="78" y="80" width="58" height="36" rx="18" fill="#ffffff" stroke="#000" stroke-width=".8"/>
   <text x="107" y="96" text-anchor="middle" font-weight="700">VIP</text>
   <text x="107" y="106" text-anchor="middle" font-size="6.6">192.168.56.100</text>
-  <rect x="158" y="14" width="92" height="58" rx="3" fill="#dbe5f1" stroke="#1f4e79" stroke-width=".9"/>
+  <rect x="158" y="14" width="92" height="58" rx="3" fill="#ececec" stroke="#000" stroke-width=".9"/>
   <text x="204" y="28" text-anchor="middle" font-weight="700">VM 1 · principal</text>
   <text x="204" y="39" text-anchor="middle" font-size="6.6">Nginx + ModSecurity + CRS</text>
   <text x="204" y="48" text-anchor="middle" font-size="6.6">:80 E1 (WAF) · :8080 E0</text>
   <text x="204" y="57" text-anchor="middle" font-size="6.6">Keepalived, prioridad 150</text>
   <text x="204" y="66" text-anchor="middle" font-size="6.6">.11 · 2 vCPU · 1,5 GB</text>
-  <rect x="158" y="124" width="92" height="58" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-width=".9" stroke-dasharray="3 2"/>
+  <rect x="158" y="124" width="92" height="58" rx="3" fill="#ffffff" stroke="#000" stroke-width=".9" stroke-dasharray="3 2"/>
   <text x="204" y="138" text-anchor="middle" font-weight="700">VM 2 · respaldo</text>
   <text x="204" y="149" text-anchor="middle" font-size="6.6">Nginx + ModSecurity + CRS</text>
   <text x="204" y="158" text-anchor="middle" font-size="6.6">:80 E1 (WAF) · :8080 E0</text>
   <text x="204" y="167" text-anchor="middle" font-size="6.6">Keepalived, prioridad 100</text>
   <text x="204" y="176" text-anchor="middle" font-size="6.6">.12 · 1 vCPU · 1,5 GB</text>
-  <rect x="272" y="70" width="66" height="56" rx="3" fill="#f2f2f2" stroke="#333" stroke-width=".7"/>
+  <rect x="272" y="70" width="66" height="56" rx="3" fill="#ffffff" stroke="#000" stroke-width=".7"/>
   <text x="305" y="84" text-anchor="middle" font-weight="700">VM 3 · backend</text>
   <text x="305" y="96" text-anchor="middle" font-size="6.6">Nginx :8001 (b1)</text>
   <text x="305" y="105" text-anchor="middle" font-size="6.6">Nginx :8002 (b2)</text>
   <text x="305" y="118" text-anchor="middle" font-size="6.6">.13 · 1 vCPU · 1 GB</text>
-  <path d="M60 98H76" stroke="#333" stroke-width=".8" marker-end="url(#f)"/>
-  <path d="M136 92Q148 92 148 70T156 43" fill="none" stroke="#333" stroke-width=".8" marker-end="url(#f)"/>
-  <path d="M136 104Q148 104 148 126T156 153" fill="none" stroke="#333" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
-  <path d="M250 43Q262 43 262 70T270 92" fill="none" stroke="#333" stroke-width=".8" marker-end="url(#f)"/>
-  <path d="M250 153Q262 153 262 126T270 104" fill="none" stroke="#333" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
-  <path d="M204 72V124" stroke="#c55a11" stroke-width="1" stroke-dasharray="1.5 2"/>
-  <text x="208" y="96" font-size="6.6" fill="#c55a11">VRRP unicast</text>
-  <text x="208" y="104" font-size="6.6" fill="#c55a11">advert_int 1 s</text>
+  <path d="M60 98H76" stroke="#000" stroke-width=".8" marker-end="url(#f)"/>
+  <path d="M136 92Q148 92 148 70T156 43" fill="none" stroke="#000" stroke-width=".8" marker-end="url(#f)"/>
+  <path d="M136 104Q148 104 148 126T156 153" fill="none" stroke="#000" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
+  <path d="M250 43Q262 43 262 70T270 92" fill="none" stroke="#000" stroke-width=".8" marker-end="url(#f)"/>
+  <path d="M250 153Q262 153 262 126T270 104" fill="none" stroke="#000" stroke-width=".8" stroke-dasharray="3 2" marker-end="url(#f)"/>
+  <path d="M204 72V124" stroke="#000" stroke-width="1" stroke-dasharray="1.5 2"/>
+  <text x="208" y="96" font-size="6.6" fill="#000">VRRP unicast</text>
+  <text x="208" y="104" font-size="6.6" fill="#000">advert_int 1 s</text>
 </svg>
 <figcaption><b>Figura 1.</b> Arquitectura experimental. El proxy que posee la IP virtual (VIP) atiende el tráfico; la línea discontinua indica la ruta que toma el nodo de respaldo tras la conmutación. Cada proxy publica E1 (con WAF) en el puerto 80 y E0 (sin WAF) en el 8080, con el mismo backend.</figcaption>
 </figure>
@@ -265,14 +248,14 @@
 <div class="tabla">
 <p class="cap"><b>Tabla 4.</b> Resultados de conmutación por método de falla.</p>
 <table>
-<thead><tr><th>Método</th><th class="n">n</th><th class="n">Media (ms)</th><th class="n">IC 95 % (ms)</th><th class="n">Mediana (ms)</th><th class="n">RLR (%)</th><th class="n">Failback (ms)</th></tr></thead>
+<thead><tr><th>Método</th><th class="n">n</th><th class="n">Media</th><th class="n">IC 95 %</th><th class="n">Mediana</th><th class="n">RLR (%)</th><th class="n">Failback</th></tr></thead>
 <tbody>
 <tr><td>M1</td><td class="n">30</td><td class="n">3916</td><td class="n">2116–5717</td><td class="n">3001</td><td class="n">5,00</td><td class="n">37</td></tr>
 <tr><td>M2</td><td class="n">30</td><td class="n">2980</td><td class="n">2867–3093</td><td class="n">2900</td><td class="n">4,90</td><td class="n">327</td></tr>
 <tr class="sub"><td>Total</td><td class="n">60</td><td class="n">3448</td><td class="n">2565–4332</td><td class="n">3000</td><td class="n">4,94</td><td class="n">182</td></tr>
 </tbody>
 </table>
-<p class="nota">M1: apagado abrupto de VM 1; M2: desconexión de su interfaz de red. IC <i>t</i> de Student. Resolución de la medición: ±100 ms. Ensayos restablecidos: 100 % en ambos métodos.</p>
+<p class="nota">Tiempos en milisegundos. M1: apagado abrupto de VM 1; M2: desconexión de su interfaz de red. IC <i>t</i> de Student. Resolución de la medición: ±100 ms. Ensayos restablecidos: 100 % en ambos métodos.</p>
 </div>
 
 <p>Las medianas de M1 y M2 no difirieron significativamente (Mann-Whitney, <i>p</i> = 0,24), ni tampoco su dispersión (Levene, <i>p</i> = 0,33). La amplitud del intervalo de M1 se debe a un solo ensayo, el 9, con 29 400 ms, único valor atípico según el criterio intercuartílico (Figura 3). Su registro muestra una interrupción continua de unos 3,3 s tras el corte y una sonda aislada sin respuesta 26 s después; como la definición toma la primera respuesta posterior al último fallo, esa sonda prolongó la medición. Con el ensayo 9 acotado a 3,3 s, la media global sería de unos 3013 ms. La Figura 4 muestra un ensayo típico: VM 1 deja de responder en el instante del corte y VM 2 atiende de forma estable a los 3,0 s.</p>
@@ -282,7 +265,7 @@
 <figcaption><b>Figura 3.</b> Tiempo de conmutación por método de falla (escala logarítmica). Cada punto es un ensayo; las líneas marcan los umbrales excelente (3 s) y aceptable (5 s). El punto aislado de M1 es el ensayo 9.</figcaption>
 </figure>
 
-<figure class="ancho">
+<figure>
 <img src="figuras/fig4_ensayo.png" alt="Línea de tiempo de un ensayo de conmutación">
 <figcaption><b>Figura 4.</b> Respuestas del monitor durante el ensayo 6 (M2), cuyo tiempo de conmutación coincide con la mediana global. Cada marca es una sonda a la VIP, clasificada según el nodo que respondió.</figcaption>
 </figure>
@@ -290,21 +273,21 @@
 <h3>3.3. Rendimiento</h3>
 <p>No hubo errores ni respuestas distintas de 2xx en ninguna ejecución. Sin WAF, el rendimiento creció con la concurrencia desde 984 hasta 1918 solicitudes por segundo (RPS); con WAF se mantuvo entre 550 y 617 RPS en las tres cargas y el aumento de concurrencia se tradujo solo en mayor latencia (Tabla 5, Figura 5). La sobrecarga de RPS fue de 44,1 %, 59,2 % y 67,9 % (media de 57,1 %) y la de latencia media, de 78,8 %, 86,4 % y 153,0 % (media de 106,1 %); todas las diferencias de RPS entre E0 y E1 fueron significativas (Welch, <i>p</i> &lt; 0,001). E0 mostró una variabilidad alta entre repeticiones (coeficiente de variación del RPS de 24,5 %, 51,1 % y 34,9 %), mientras que E1 fue estable con 25 y 50 conexiones (10,6 % y 5,5 %).</p>
 
-<div class="tabla ancho">
+<div class="tabla">
 <p class="cap"><b>Tabla 5.</b> Rendimiento por carga sin WAF (E0) y con WAF (E1).</p>
 <table>
-<thead><tr><th>Carga</th><th class="n">RPS E0</th><th class="n">RPS E1</th><th class="n">S<sub>RPS</sub> (%)</th><th class="n">Latencia media E0 → E1 (ms)</th><th class="n">S<sub>lat</sub> (%)</th><th class="n">p95 E0 → E1 (ms)</th><th class="n">CV RPS E0 / E1 (%)</th></tr></thead>
+<thead><tr><th>Carga</th><th class="n">RPS E0</th><th class="n">RPS E1</th><th class="n">S<sub>RPS</sub></th><th class="n">Latencia (ms)</th><th class="n">S<sub>lat</sub></th></tr></thead>
 <tbody>
-<tr><td>C1 (10 conexiones)</td><td class="n">984,3</td><td class="n">549,8</td><td class="n">44,1</td><td class="n">10,8 → 19,4</td><td class="n">78,8</td><td class="n">24,8 → 45,1</td><td class="n">24,5 / 22,0</td></tr>
-<tr><td>C2 (25 conexiones)</td><td class="n">1482,3</td><td class="n">604,4</td><td class="n">59,2</td><td class="n">22,5 → 41,9</td><td class="n">86,4</td><td class="n">45,5 → 108,7</td><td class="n">51,1 / 10,6</td></tr>
-<tr><td>C3 (50 conexiones)</td><td class="n">1917,8</td><td class="n">616,6</td><td class="n">67,9</td><td class="n">32,1 → 81,2</td><td class="n">153,0</td><td class="n">74,3 → 194,3</td><td class="n">34,9 / 5,5</td></tr>
-<tr class="sub"><td>Media</td><td class="n"></td><td class="n"></td><td class="n">57,1</td><td class="n"></td><td class="n">106,1</td><td class="n"></td><td class="n"></td></tr>
+<tr><td>C1 (10)</td><td class="n">984,3</td><td class="n">549,8</td><td class="n">44,1</td><td class="n">10,8 → 19,4</td><td class="n">78,8</td></tr>
+<tr><td>C2 (25)</td><td class="n">1482,3</td><td class="n">604,4</td><td class="n">59,2</td><td class="n">22,5 → 41,9</td><td class="n">86,4</td></tr>
+<tr><td>C3 (50)</td><td class="n">1917,8</td><td class="n">616,6</td><td class="n">67,9</td><td class="n">32,1 → 81,2</td><td class="n">153,0</td></tr>
+<tr class="sub"><td>Media</td><td class="n"></td><td class="n"></td><td class="n">57,1</td><td class="n"></td><td class="n">106,1</td></tr>
 </tbody>
 </table>
-<p class="nota">Medias de 20 repeticiones de 20 s (18 en E0-C3). CV: coeficiente de variación. Errores: 0 % en todas las cargas.</p>
+<p class="nota">Entre paréntesis, conexiones concurrentes. Sobrecargas en porcentaje; latencia media de E0 → E1. Medias de 20 repeticiones de 20 s (18 en E0-C3). Latencia p95 de E0 → E1: 24,8 → 45,1; 45,5 → 108,7 y 74,3 → 194,3 ms. Errores: 0 % en todas las cargas.</p>
 </div>
 
-<figure class="ancho">
+<figure>
 <img src="figuras/fig5_rendimiento.png" alt="Solicitudes por segundo y latencia media por carga, con y sin WAF">
 <figcaption><b>Figura 5.</b> (a) Solicitudes por segundo y (b) latencia media según la concurrencia, sin WAF (E0) y con WAF (E1). Las barras indican el IC 95 % de la media de las repeticiones.</figcaption>
 </figure>

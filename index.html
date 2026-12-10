@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WAF HA · Proxy inverso seguro con ModSecurity y Nginx</title>
-  <meta name="description" content="Proyecto de Seguridad de Tecnologías de Información (UPT): proxy inverso de alta disponibilidad con WAF ModSecurity + OWASP CRS, Nginx y Keepalived. Artículo, manuales, resultados y evidencias.">
+  <title>Detección, conmutación y sobrecarga de ModSecurity con OWASP CRS en proxies inversos redundantes</title>
+  <meta name="description" content="Artículo científico (IMRD): evaluación experimental de la detección de ataques, la conmutación por error y la sobrecarga de rendimiento de ModSecurity con OWASP CRS en dos proxies inversos Nginx redundantes con Keepalived. Datos, scripts y documentos.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,9 +42,9 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Seguridad de Tecnologías de Información · UPT 2026</div>
-        <h1>Proxy inverso seguro de alta disponibilidad con WAF</h1>
-        <p class="lead">Dos proxies Nginx con ModSecurity y OWASP CRS en configuración activo–pasivo con Keepalived, evaluados con pruebas automatizadas de seguridad, disponibilidad y rendimiento.</p>
+        <div class="eyebrow">Artículo original · Seguridad de Tecnologías de Información · UPT 2026</div>
+        <h1>Detección de ataques, conmutación por error y sobrecarga de rendimiento de ModSecurity con OWASP CRS en proxies inversos redundantes</h1>
+        <p class="lead">Evaluación experimental de un WAF de código abierto desplegado en dos proxies Nginx redundantes con VRRP: cuántos ataques bloquea, cuánto tarda en recuperarse ante una falla y cuánto rendimiento cuesta la inspección.</p>
         <div class="tags">
           <span class="tag">Nginx 1.22</span>
           <span class="tag">ModSecurity v3</span>
@@ -54,7 +54,8 @@
           <span class="tag">Python</span>
         </div>
         <div class="actions">
-          <a class="btn primary" href="#documentos">Ver documentos</a>
+          <a class="btn primary" href="docs/articulo-imrd.pdf" target="_blank" rel="noopener">Leer el artículo (PDF)</a>
+          <a class="btn" href="#documentos">Documentos</a>
           <a class="btn" id="repo-link" href="https://github.com/SEGURIDAD-DE-TI/nginx-modsecurity-ha-waf" target="_blank" rel="noopener">Repositorio GitHub</a>
         </div>
       </div>
@@ -83,14 +84,15 @@ X-Served-By: vm2   <span class="t-m">failover ≈ 3,4 s</span></pre>
       <div class="sec-head">
         <div class="sec-num">01</div>
         <h2>Resumen</h2>
-        <p>Síntesis del artículo científico (formato IMRD).</p>
+        <p>Resumen estructurado del artículo científico (formato IMRD).</p>
       </div>
       <div class="abstract">
-        <!-- ESPACIO: reemplazar por el resumen final del artículo IMRD -->
-        <p>Las aplicaciones web expuestas a Internet necesitan protección frente a ataques de la capa de aplicación sin sacrificar su disponibilidad. Este proyecto implementa un proxy inverso con firewall de aplicaciones web (ModSecurity v3 y OWASP CRS) sobre Nginx, replicado en dos nodos con Keepalived para conmutar automáticamente ante fallas.</p>
-        <p>La solución se evaluó con tres instrumentos automatizados: 1546 solicitudes de un corpus de 473 ataques y 300 solicitudes legítimas, 60 ensayos de falla del nodo principal y 120 mediciones de carga con y sin WAF.</p>
-        <p>El WAF bloqueó el 79,3 % de los ataques con 0,33 % de falsos positivos; el servicio se restableció en el 100 % de los ensayos con un failover medio de 3,4 s; y la inspección redujo el throughput en un 57 % en el entorno de laboratorio.</p>
-        <div class="keywords"><b>Palabras clave:</b> WAF, ModSecurity, OWASP CRS, proxy inverso, alta disponibilidad, VRRP.</div>
+        <p><b>Contexto.</b> Los firewalls de aplicaciones web (WAF) basados en firmas protegen servicios expuestos a Internet, pero su eficacia, su efecto sobre la disponibilidad y su costo de rendimiento rara vez se miden juntos en una misma arquitectura.</p>
+        <p><b>Objetivo.</b> Cuantificar la detección, la recuperación ante fallas y la sobrecarga de un WAF de código abierto desplegado en dos proxies inversos redundantes.</p>
+        <p><b>Método.</b> Laboratorio virtualizado con dos proxies Nginx 1.22.1 con ModSecurity 3.0.9 y OWASP CRS 3.3.4 (nivel de paranoia 1), una IP virtual gestionada por Keepalived (VRRP) y un backend con dos instancias. Tres experimentos automatizados: 773 solicitudes GET (473 ataques y 300 legítimas) con y sin WAF, 60 fallas inducidas del proxy principal y 120 mediciones de carga con 10, 25 y 50 conexiones concurrentes, con IC 95 %.</p>
+        <p><b>Resultados.</b> El WAF bloqueó el 79,3 % de los ataques (IC 95 %: 75,4–82,7 %) con 0,33 % de falsos positivos: 100 % en inyección de comandos, 98,9 % en XSS, 74,8 % en recorrido de directorios y 49,6 % en inyección SQL. El respaldo restableció el servicio en los 60 ensayos, con una conmutación media de 3,45 s (mediana 3,0 s) y 4,94 % de solicitudes perdidas. La inspección redujo el rendimiento entre 44 % y 68 % y saturó el proxy en unas 600 solicitudes por segundo.</p>
+        <p><b>Conclusiones.</b> La redundancia con VRRP preservó la protección durante las fallas, pero el nivel de paranoia 1 deja pasar variantes de inyección SQL y la inspección es el cuello de botella de la arquitectura.</p>
+        <div class="keywords"><b>Palabras clave:</b> firewall de aplicaciones web, ModSecurity, OWASP CRS, proxy inverso, alta disponibilidad, VRRP, evaluación experimental.</div>
       </div>
     </div>
   </section>

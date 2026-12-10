@@ -23,8 +23,9 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="#resumen">Resumen</a></li>
       <li><a href="#arquitectura">Arquitectura</a></li>
-      <li><a href="#metodologia">Metodología</a></li>
+      <li><a href="#metodologia">Métodos</a></li>
       <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#discusion">Discusión</a></li>
       <li><a href="#documentos">Documentos</a></li>
       <li><a href="#referencias">Referencias</a></li>
       <li><a href="#equipo">Equipo</a></li>
@@ -157,24 +158,38 @@ X-Served-By: vm2   <span class="t-m">failover ≈ 3,4 s</span></pre>
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-num">03</div>
-        <h2>Metodología</h2>
-        <p>Tres instrumentos de medición ejecutados de forma automatizada con <code>waf_bench.py</code>, con repeticiones e intervalos de confianza del 95 %.</p>
+        <h2>Materiales y métodos</h2>
+        <p>Estudio experimental con tres configuraciones del proxy: E0 sin WAF (línea base), E1 con WAF en bloqueo y E2 con dos proxies y conmutación por VRRP. Las pruebas se automatizaron con <code>waf_bench.py</code> y los umbrales de aceptación se fijaron antes de medir.</p>
+      </div>
+      <div class="grid-3" style="margin-bottom:20px">
+        <div class="card">
+          <div class="code-id">P1</div>
+          <p>¿Qué proporción de ataques web bloquea ModSecurity con CRS en PL1 y con qué tasa de falsos positivos?</p>
+        </div>
+        <div class="card">
+          <div class="code-id">P2</div>
+          <p>¿Cuánto tarda un par de proxies con VRRP en restablecer el servicio protegido tras la falla del nodo principal y cuántas solicitudes se pierden?</p>
+        </div>
+        <div class="card">
+          <div class="code-id">P3</div>
+          <p>¿Cuánto reduce la inspección el rendimiento y cuánto aumenta la latencia frente al mismo proxy sin WAF?</p>
+        </div>
       </div>
       <div class="grid-3">
         <div class="card">
           <div class="code-id">FT-SEG-01</div>
-          <h3>Seguridad</h3>
-          <p>773 casos (473 ataques SQLi, XSS, recorrido de directorios e inyección de comandos; 300 benignos) enviados con y sin WAF. Indicadores: TPR, FNR y FPR.</p>
+          <h3>Seguridad · P1</h3>
+          <p>773 solicitudes GET (473 ataques de SecLists: SQLi, XSS, recorrido de directorios e inyección de comandos; 300 legítimas) enviadas a E0 y E1. Indicadores: TPR, FNR y FPR con IC de Wilson.</p>
         </div>
         <div class="card">
           <div class="code-id">FT-HA-02</div>
-          <h3>Alta disponibilidad</h3>
-          <p>60 ensayos: apagado abrupto de VM1 y desconexión de su red, con sondeo cada 100 ms. Indicadores: failover, pérdida de solicitudes (RLR) y failback.</p>
+          <h3>Alta disponibilidad · P2</h3>
+          <p>60 ensayos aleatorizados: 30 apagados abruptos de VM1 (M1) y 30 desconexiones de su red (M2), con sondeo cada 100 ms. Indicadores: failover, pérdida de solicitudes (RLR) y failback; M1 y M2 se comparan con Mann-Whitney.</p>
         </div>
         <div class="card">
           <div class="code-id">FT-REN-03</div>
-          <h3>Rendimiento</h3>
-          <p>120 ejecuciones de 20 s con hey: 3 niveles de concurrencia × con/sin WAF × 20 repeticiones. Indicadores: RPS, latencia media y p95, sobrecarga.</p>
+          <h3>Rendimiento · P3</h3>
+          <p>120 ejecuciones de 20 s con hey: 3 niveles de concurrencia × E0/E1 × 20 repeticiones en orden aleatorio. Indicadores: RPS, latencia media y p95, sobrecarga; E0 y E1 se comparan con la prueba t de Welch.</p>
         </div>
       </div>
     </div>
@@ -186,35 +201,65 @@ X-Served-By: vm2   <span class="t-m">failover ≈ 3,4 s</span></pre>
       <div class="sec-head">
         <div class="sec-num">04</div>
         <h2>Resultados</h2>
-        <p>Valores obtenidos el 29/11/2026. El veredicto de cada ficha corresponde a su indicador más débil.</p>
+        <p>Valores obtenidos el 29/11/2026 y recalculados desde los datos crudos con <code>articulo/generar_figuras.py</code>. El veredicto de cada dimensión corresponde a su indicador más débil.</p>
       </div>
       <div class="grid-4">
         <div class="kpi"><div class="label">TPR · ataques bloqueados</div><div class="value">79,3 %</div><div class="note">IC 95 %: 75,4 – 82,7</div></div>
-        <div class="kpi"><div class="label">FPR · falsos positivos</div><div class="value">0,33 %</div><div class="note">1 de 300 legítimas</div></div>
-        <div class="kpi"><div class="label">Failover medio</div><div class="value">3,4 s</div><div class="note">100 % restablecidos · RLR 4,94 %</div></div>
-        <div class="kpi"><div class="label">Sobrecarga RPS</div><div class="value">57 %</div><div class="note">0 % errores</div></div>
+        <div class="kpi"><div class="label">FPR · falsos positivos</div><div class="value">0,33 %</div><div class="note">1 de 300 legítimas · precisión 99,7 %</div></div>
+        <div class="kpi"><div class="label">Failover medio</div><div class="value">3,45 s</div><div class="note">mediana 3,0 s · 100 % restablecidos</div></div>
+        <div class="kpi"><div class="label">Sobrecarga RPS</div><div class="value">57 %</div><div class="note">44–68 % según la carga · 0 % errores</div></div>
       </div>
 
       <div class="result-block">
         <div class="card">
           <h3>Seguridad <span class="verdict v-bad">Insuficiente</span></h3>
-          <p>Bloqueo total de la inyección de comandos (100 %) y casi total del XSS (98,9 %). SQLi (49,6 %) y recorrido de directorios (74,8 %) concentran los ataques no bloqueados: parte son fragmentos del corpus sin capacidad de ataque y parte evasiones reales a Paranoia Level 1.</p>
+          <p>375 de 473 ataques bloqueados (TPR 79,3 %; F1 88,3 %). Bloqueo total de la inyección de comandos (100 %) y casi total del XSS (98,9 %). SQLi (49,6 %) y recorrido de directorios (74,8 %) concentran 97 de los 98 ataques no bloqueados: parte son fragmentos del corpus sin capacidad de ataque y parte evasiones reales a PL1, como <code>or 1=1</code> sin comilla o <code>uni/**/on sel/**/ect</code>. El único falso positivo fue «exec summary template».</p>
         </div>
-        <figure class="figure"><img src="assets/img/seg_tasas.png" alt="Tasa de bloqueo por tipo de ataque con intervalos de confianza" loading="lazy"><figcaption>Tasa de bloqueo por tipo (IC 95 %).</figcaption></figure>
+        <figure class="figure"><img src="assets/img/fig2_deteccion.png" alt="Tasa de detección por clase de ataque con intervalos de confianza" loading="lazy"><figcaption>Figura 2 del artículo. Tasa de verdaderos positivos por clase con IC 95 % (Wilson).</figcaption></figure>
       </div>
       <div class="result-block">
         <div class="card">
           <h3>Alta disponibilidad <span class="verdict v-mid">Aceptable</span></h3>
-          <p>En los 60 ensayos VM2 asumió el servicio. Failover medio de 3448 ms (M1 apagado: 3916 ms; M2 red: 2980 ms) y pérdida de 4,94 % de las solicitudes en la ventana de 60 s.</p>
+          <p>En los 60 ensayos VM2 asumió el servicio con el WAF activo. Failover medio de 3448 ms (IC 95 %: 2565–4332 ms; mediana 3000 ms) y pérdida de 4,94 % de las solicitudes en la ventana de 60 s. M1 y M2 no difieren significativamente (Mann-Whitney, p = 0,24); el intervalo amplio de M1 se debe a un único ensayo atípico (29,4 s).</p>
         </div>
-        <figure class="figure"><img src="assets/img/ha_failover.png" alt="Distribución del failover por método de falla" loading="lazy"><figcaption>Distribución del failover por método.</figcaption></figure>
+        <figure class="figure"><img src="assets/img/fig3_failover.png" alt="Distribución del tiempo de conmutación por método de falla" loading="lazy"><figcaption>Figura 3 del artículo. Tiempo de conmutación por método de falla (escala logarítmica).</figcaption></figure>
       </div>
       <div class="result-block">
         <div class="card">
           <h3>Rendimiento <span class="verdict v-bad">Insuficiente</span></h3>
-          <p>Con WAF el sistema se satura en ~600 RPS frente a ~1900 RPS sin WAF; la latencia media se duplica. Es el costo de evaluar el CRS en cada solicitud en una VM de 2 vCPU.</p>
+          <p>Sin WAF el rendimiento crece de 984 a 1918 RPS con la concurrencia; con WAF se mantiene entre 550 y 617 RPS y solo aumenta la latencia (sobrecarga media de 106 %). Todas las diferencias de RPS son significativas (Welch, p &lt; 0,001). Es el costo de evaluar el CRS en cada solicitud en una VM de 2 vCPU.</p>
         </div>
-        <figure class="figure"><img src="assets/img/ren_rps_latencia.png" alt="RPS y latencia por carga, con y sin WAF" loading="lazy"><figcaption>RPS y latencia por carga, E0 (sin WAF) vs E1 (con WAF).</figcaption></figure>
+        <figure class="figure"><img src="assets/img/fig5_rendimiento.png" alt="Solicitudes por segundo y latencia media por carga, con y sin WAF" loading="lazy"><figcaption>Figura 5 del artículo. RPS y latencia media por carga, E0 (sin WAF) y E1 (con WAF), con IC 95 %.</figcaption></figure>
+      </div>
+      <figure class="figure" style="margin-top:28px"><img src="assets/img/fig4_ensayo.png" alt="Línea de tiempo de un ensayo de conmutación" loading="lazy"><figcaption>Figura 4 del artículo. Respuestas del monitor durante un ensayo típico (ensayo 6, M2): VM 2 atiende de forma estable a los 3,0 s del corte.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ DISCUSIÓN -->
+  <section id="discusion">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">05</div>
+        <h2>Discusión y conclusiones</h2>
+        <p>Interpretación de los resultados frente a las preguntas de investigación y a los antecedentes.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="code-id">P1 · Detección</div>
+          <p>PL1 es muy preciso pero poco sensible a variantes de inyección SQL, como describen los estudios sobre firmas y evasión. Subir a PL2 debería detectar más a costa de más falsos positivos; se propone medirlo con el mismo corpus.</p>
+        </div>
+        <div class="card">
+          <div class="code-id">P2 · Conmutación</div>
+          <p>Unos 3 s de conmutación son coherentes con <code>advert_int 1</code>. El control de salud solo verifica el proceso de Nginx: una comprobación funcional por HTTP es la mejora prioritaria.</p>
+        </div>
+        <div class="card">
+          <div class="code-id">P3 · Rendimiento</div>
+          <p>La inspección es el cuello de botella. El generador de carga y las VM comparten el equipo físico, lo que infla la variabilidad de E0; las cifras no deben extrapolarse a un servidor dedicado.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Conclusión</h3>
+        <p>La arquitectura asegura la continuidad de la protección ante la caída del proxy principal, pero su capacidad de detección y su rendimiento requieren ajustar el nivel de paranoia y dimensionar los proxies según la carga esperada. Limitaciones: solo GET, PL1, HTTP sin TLS y un único equipo físico.</p>
       </div>
     </div>
   </section>
@@ -223,7 +268,7 @@ X-Served-By: vm2   <span class="t-m">failover ≈ 3,4 s</span></pre>
   <section id="documentos">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">05</div>
+        <div class="sec-num">06</div>
         <h2>Documentos y evidencias</h2>
         <p>Cada tarjeta se activa automáticamente cuando su archivo se sube a la carpeta indicada.</p>
       </div>
@@ -294,7 +339,7 @@ X-Served-By: vm2   <span class="t-m">failover ≈ 3,4 s</span></pre>
   <section id="referencias">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">06</div>
+        <div class="sec-num">07</div>
         <h2>Referencias</h2>
         <p>Las 84 fuentes citadas en el artículo científico, en formato APA.</p>
       </div>
@@ -406,7 +451,7 @@ X-Served-By: vm2   <span class="t-m">failover ≈ 3,4 s</span></pre>
   <section id="equipo">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">07</div>
+        <div class="sec-num">08</div>
         <h2>Equipo</h2>
         <p>Escuela Profesional de Ingeniería de Sistemas · Universidad Privada de Tacna.</p>
       </div>
